@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Five questions on how cheap AI changes your job, with a career coach's read of your answers.">
+<title>Five Questions Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm and editorial, a quiet analyst's worksheet
+   IDEA a paper worksheet on a drafting grid: serif headings, flat bordered cards, one column
+   PICTURE results draw the income curve, the premium split and the implementer Venn with "you" placed on each
+   COLOUR paper #f5f2ea, card #fbfaf6, ink #1b1b18, muted blue #5c82a8, sage, rose, amber
+   TYPE PT Serif headings + Inter text
+   LAYOUT single 900px column; grid-paper header band; cards stacked */
+:root{color-scheme:light dark;--bg:light-dark(#f5f2ea,#171612);--card:light-dark(#fbfaf6,#201f1a);--soft:var(--card);--line:light-dark(#e3e0d5,#34322b);--grid:light-dark(#1b1b1812,#ece9df10);--ink:light-dark(#1b1b18,#ece9df);--mute:light-dark(#6b6a62,#a8a69b);--tert:light-dark(#9c9a8f,#7c7a70);--blue:light-dark(#5c82a8,#8fb2d4);--good:light-dark(#7c8f5a,#a3b77f);--mid:light-dark(#b4914f,#d2b06f);--bad:light-dark(#be6f82,#dc96a7)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15.5px/1.6 Inter,-apple-system,BlinkMacSystemFont,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
+@media(max-width:480px){.wrap{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}}
+.grid-bg{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:42px 42px;border-bottom:1px solid var(--line)}
+.band{padding-block:64px 48px}
+h1,h2,h3{font-family:"PT Serif",Georgia,serif;font-weight:400;letter-spacing:-.025em;line-height:1.15;margin:0}
+h1{font-size:clamp(32px,4.4vw,38px);max-width:22em}
+h2{font-size:clamp(26px,3.4vw,30px)}
+h3{font-size:19px}
+p{margin:0}
+.eyebrow{font-size:13px;color:var(--mute);margin-bottom:16px}
+.lead{font-size:15.5px;color:var(--mute);max-width:32rem;margin-top:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{border:0;border-radius:8px;background:var(--ink);color:var(--card);font-weight:500;font-size:14px;padding:12px 24px;min-height:44px;transition:opacity .15s}
+.btn:hover{opacity:.9}
+.btn:disabled{opacity:.4;cursor:default}
+.link{background:none;border:1px solid var(--line);border-radius:8px;color:var(--mute);font-weight:500;font-size:13px;padding:8px 16px;min-height:40px;transition:border-color .15s}
+.link:hover{border-color:var(--tert)}
+.btn:focus-visible,.link:focus-visible,.opt:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--tert);outline-offset:2px}
+.screen[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+/* intro */
+.how{display:grid;gap:12px;padding-top:40px}
+details.card summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;cursor:pointer;list-style:none;font-family:"PT Serif",Georgia,serif;font-size:18px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary svg{width:16px;height:16px;color:var(--tert);transition:transform .2s;flex:none}
+details.card[open] summary svg{transform:rotate(90deg)}
+details.card .body{padding:16px 20px 20px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+details.card .body p+p{margin-top:12px}
+.start{display:grid;gap:28px;padding-block:32px 64px}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field span{font-size:13px;font-weight:500;color:var(--mute)}
+.start input,.start select{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:var(--card);color:var(--ink);width:100%;min-height:44px}
+.start input::placeholder{color:var(--tert)}
+.start input:focus,.start select:focus{outline:none;border-color:var(--tert)}
+.start select{appearance:none;-webkit-appearance:none;padding-right:36px;background-image:linear-gradient(45deg,transparent 50%,var(--tert) 50%),linear-gradient(135deg,var(--tert) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.start small{font-size:13px;color:var(--tert)}
+/* question */
+#quiz{padding-block:40px 64px}
+.qmeta{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute);margin-bottom:10px}
+.qmeta #qtag{color:var(--tert)}
+.bar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:36px}
+.bar i{height:3px;border-radius:3px;background:var(--line);transition:background .3s}
+.bar i.on{background:var(--ink)}
+.qside{display:flex;flex-direction:column;gap:14px}
+.qtext{font-family:"PT Serif",Georgia,serif;font-size:clamp(26px,3.6vw,34px);letter-spacing:-.025em;line-height:1.2;max-width:26em}
+.qhelp{color:var(--mute);max-width:36rem}
+.qcap{font-size:13px;color:var(--tert)}
+.opts{margin-top:14px;overflow:hidden}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:16px 20px;min-height:60px;transition:background .15s}
+.opt:last-child{border-bottom:0}
+.opt:hover{background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.opt .dot{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--tert);display:grid;place-items:center}
+.opt.multi .dot{border-radius:5px}
+.opt .t{display:block;font-weight:500;font-size:15px}
+.opt .s{display:block;font-size:13px;color:var(--mute);margin-top:1px}
+.opt[aria-checked=true]{background:color-mix(in srgb,var(--blue) 9%,transparent)}
+.opt[aria-checked=true] .dot{background:var(--ink);border-color:var(--ink)}
+.opt[aria-checked=true] .dot::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--card)}
+.opt.multi[aria-checked=true] .dot::after{width:9px;height:5px;border-radius:0;background:none;border:2px solid var(--card);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding-top:10px}
+.slide{animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.slide{animation:none}.bar i,.opt,.btn{transition:none}}
+/* results */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
+.verdict{margin-top:14px;max-width:34rem;color:var(--mute)}
+.verdict b{color:var(--ink);font-weight:600}
+.score{display:flex;gap:18px;align-items:center}
+.ring{width:128px;height:128px}
+.tally{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+.tally span{display:flex;gap:8px;align-items:center;white-space:nowrap}
+.tally b{color:var(--ink)}
+.tally i{width:8px;height:8px;border-radius:50%}
+.rbody{padding-block:40px 64px}
+.answers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ans{padding:14px;display:grid;gap:6px;align-content:start}
+.ans .k{font-size:12px;color:var(--tert)}
+.ans .v{font-weight:500;font-size:14px;line-height:1.35}
+.ans .pill{justify-self:start;font-size:12px;font-weight:500;border-radius:6px;padding:2px 8px}
+.coach{margin-top:40px}
+.coach .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.coach .sub{font-size:14px;color:var(--mute);margin-bottom:16px}
+.coachbody{padding:clamp(20px,3vw,32px);min-height:200px}
+.coachbody h3{margin:24px 0 8px;font-size:20px}
+.coachbody h3:first-child{margin-top:0}
+.coachbody p{margin:0 0 12px;max-width:40em}
+.coachbody ul{margin:0 0 12px;padding-left:18px;max-width:40em}
+.coachbody li{margin-bottom:8px}
+.coachbody li::marker{color:var(--tert)}
+.coachbody .first{font-family:"PT Serif",Georgia,serif;font-size:clamp(20px,2.4vw,23px);line-height:1.35;margin-bottom:18px;color:var(--ink)}
+.thinking{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:14px}
+.thinking i{width:6px;height:6px;border-radius:50%;background:var(--tert);animation:pulse 1.2s infinite}
+.thinking i:nth-child(2){animation-delay:.2s}
+.thinking i:nth-child(3){animation-delay:.4s}
+@keyframes pulse{50%{opacity:.25}}
+.note{font-size:13px;color:var(--tert);margin-top:10px}
+.chapter{margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}
+.chap-k{font-size:13px;color:var(--mute);margin-bottom:10px}
+.chap-sub{color:var(--mute);margin-top:10px;max-width:40em}
+.fig{position:relative;height:320px;margin-top:24px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Inter,sans-serif}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.tri{border-top:1px solid var(--ink);padding-top:10px;font-size:14px;color:var(--mute)}
+.tri b{color:var(--ink);display:block;font-family:"PT Serif",Georgia,serif;font-weight:400;font-size:17px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:24px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.box h3{margin-bottom:14px}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:baseline}
+.row .n{font-size:13px;color:var(--tert);width:16px}
+.row b{display:block;font-weight:500}
+.row span{color:var(--mute);font-size:14px}
+.yours{display:inline-block;font-size:12px;font-weight:500;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.dumb{display:grid;gap:20px}
+.db{display:grid;gap:8px}
+.db .top{display:flex;justify-content:space-between;gap:10px;font-weight:500;flex-wrap:wrap;font-size:14px}
+.db .top em{font-style:normal;white-space:nowrap}
+.track{position:relative;height:10px;border-radius:10px;background:var(--line)}
+.track .fill{position:absolute;top:0;bottom:0;border-radius:10px}
+.track .end{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--card)}
+.db .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.chess{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.chess p{font-size:14px;color:var(--mute);margin-top:6px}
+.venn{height:380px}
+.again{margin-top:56px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:20px 24px}
+.again h3{font-size:21px}
+.src{margin-top:24px;font-size:12px;color:var(--tert);line-height:1.5}
+@media(max-width:760px){
+.hero,.cols,.fields{grid-template-columns:minmax(0,1fr)}
+.answers{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.band{padding-block:44px 36px}
+}
+@media(max-width:560px){
+.trio{grid-template-columns:minmax(0,1fr)}
+.fig{height:270px}
+.venn{height:320px}
+.score{flex-wrap:wrap}
+.ring{width:110px;height:110px}
+}
+</style>
+</head>
+<body>
+<!-- INTRO -->
+<section id="intro" class="screen">
+  <div class="grid-bg"><div class="wrap band">
+    <h1>Is your job ready for cheap AI?</h1>
+    <p class="lead">Answer five questions about your work. A career coach reads your answers, tells you where you stand, and shows where the opportunities are.</p>
+  </div></div>
+  <div class="wrap">
+    <div class="how">
+      <details class="card"><summary>How this works<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="body"><p>The five questions come from the book Messy Jobs. Each one tests a force that decides whether cheap AI grows your pay or squeezes it: whether demand for your work stretches, whether newcomers can easily copy you, whether buyers pay extra for a human, where you sit between stars, the middle and niches, and whether you could lead AI change inside your company.</p><p>Each answer is rated strong, mixed or weak. Two or more weak answers means it's time to start moving.</p></div></details>
+      <details class="card"><summary>What this assumes<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="body"><p>This is a quick personal read, not a forecast. The ratings are only as good as your honest answers. The coach's advice is written by Claude from your answers. Your answers are sent to write that advice and this site doesn't store them.</p></div></details>
+    </div>
+    <form class="start" id="startForm">
+      <div>
+        <div class="fields">
+          <label class="field"><span>Job title</span><input id="job" maxlength="80" placeholder="Sustainability analyst" autocomplete="organization-title"></label>
+          <label class="field"><span>Sector</span>
+          <select id="sector">
+            <option value="" selected>Pick your sector</option>
+            <option>Technology and software</option>
+            <option>Finance, banking and insurance</option>
+            <option>Healthcare and life sciences</option>
+            <option>Government and public sector</option>
+            <option>Energy and utilities</option>
+            <option>Manufacturing and industrial</option>
+            <option>Retail and consumer goods</option>
+            <option>Professional services (consulting, legal, accounting)</option>
+            <option>Education</option>
+            <option>Media, marketing and entertainment</option>
+            <option>Construction and real estate</option>
+            <option>Transportation and logistics</option>
+            <option>Other</option>
+          </select></label>
+        </div>
+        <small style="display:block;margin-top:8px">Both are optional, but the coach gives sharper advice with them.</small>
+      </div>
+      <div><button class="btn" type="submit">Start the check</button></div>
+    </form>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="screen wrap" hidden>
+  <div class="qmeta"><span id="qnum"></span><span id="qtag"></span></div>
+  <div class="bar" id="bar"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="qside slide" id="qcard">
+    <div class="qtext" id="qtext"></div>
+    <p class="qhelp" id="qhelp"></p>
+    <p class="qcap" id="qcap"></p>
+    <div class="opts card" id="opts" role="radiogroup"></div>
+    <div class="nav"><button class="link" id="back">Back</button><button class="btn" id="next" disabled hidden>See my results</button></div>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section id="result" class="screen" hidden>
+  <div class="grid-bg"><div class="wrap band">
+  <div class="hero">
+    <div>
+      <p class="eyebrow" id="rJob">Your results</p>
+      <h1 id="rHead"></h1>
+      <p class="verdict" id="rVerdict"></p>
+    </div>
+    <div class="score">
+      <svg class="ring" viewBox="0 0 150 150" id="ring"></svg>
+      <div class="tally" id="tally"></div>
+    </div>
+  </div>
+  </div></div>
+  <div class="wrap rbody">
+  <div class="answers" id="answers"></div>
+
+  <div class="coach">
+    <div class="head"><h2>Your coach's read</h2><button class="link" id="regen" hidden>Ask for a fresh take</button></div>
+    <p class="sub">Written for you by Claude from your answers.</p>
+    <div class="coachbody card" id="coachBody" aria-live="polite"></div>
+  </div>
+
+  <!-- Chapter 1 -->
+  <div class="chapter">
+    <p class="chap-k">On the job market</p>
+    <h2 id="c1h"></h2>
+    <p class="chap-sub" id="c1s"></p>
+    <div class="fig" id="curve"><svg></svg></div>
+    <div class="trio">
+      <div class="tri"><b>Stars gain</b>Superstars own the whole market.</div>
+      <div class="tri"><b>The local middle loses</b>Unless its edge was a reputation it can lose.</div>
+      <div class="tri"><b>Niches gain</b>Niche makers find buyers everywhere.</div>
+    </div>
+    <div class="cols">
+      <div class="box"><h3>When does AI lift the middle's pay?</h3><div class="rows" id="c1rows"></div></div>
+      <div class="box"><h3>What this means for you</h3><p id="c1you"></p></div>
+    </div>
+  </div>
+
+  <!-- Chapter 2 -->
+  <div class="chapter">
+    <p class="chap-k">The human premium</p>
+    <h2 id="c2h"></h2>
+    <p class="chap-sub">Some jobs depend fully on human supply or human demand. That share of the economy will very probably grow strongly.</p>
+    <div class="cols">
+      <div class="box">
+        <h3>Two human premiums, two fates</h3>
+        <div class="dumb">
+          <div class="db"><div class="top"><span>Art NFT traders per year</span><em style="color:var(--bad)">−86%</em></div>
+            <div class="track"><div class="fill" style="left:14.4%;width:85.6%;background:color-mix(in srgb,var(--bad) 30%,transparent)"></div><div class="end" style="left:100%;background:var(--mute)"></div><div class="end" style="left:14.4%;background:var(--bad)"></div></div>
+            <div class="ends"><span>76,000 in 2024</span><span>529,000 in 2022</span></div></div>
+          <div class="db"><div class="top"><span>Live Nation concert-goers per year</span><em style="color:var(--good)">+62%</em></div>
+            <div class="track"><div class="fill" style="left:61.6%;width:38.4%;background:color-mix(in srgb,var(--good) 30%,transparent)"></div><div class="end" style="left:61.6%;background:var(--mute)"></div><div class="end" style="left:100%;background:var(--good)"></div></div>
+            <div class="ends"><span>98M in 2019</span><span>159M in 2025</span></div></div>
+        </div>
+        <p class="note">Art NFT sales were $2.9B in 2021, down 93% by 2024. Live Nation drew 151M fans at 54,000 shows in 2024. Bars scaled to each series' peak.</p>
+        <h3 style="margin-top:24px">Humans value mistakes differently</h3>
+        <div class="chess">
+          <p class="tri">Machine: a boring bug</p>
+          <p class="tri">Grandmaster: a fascinating tragedy</p>
+        </div>
+      </div>
+      <div class="box" style="display:grid;gap:22px;align-content:start">
+        <div><h3>The premium holds if human origin is</h3><div class="rows" id="c2tests"></div></div>
+        <div><h3>Three forces that could grow the human share</h3><div class="rows" id="c2forces"></div></div>
+        <p id="c2you" style="border-top:1px solid var(--line);padding-top:16px"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chapter 3 -->
+  <div class="chapter">
+    <p class="chap-k">Inside the company</p>
+    <h2 id="c3h"></h2>
+    <p class="chap-sub">Leaders need three kinds of knowledge to make AI work, and they are rarely in one head. Companies that find and promote the people who hold all three will be the ones that transform.</p>
+    <div class="cols" style="align-items:center">
+      <div class="fig venn" id="venn"><svg></svg></div>
+      <div class="box"><h3>What this means for you</h3><p id="c3you"></p></div>
+    </div>
+  </div>
+
+  <div class="again card"><h3>Two or more bad answers? Start moving now.</h3><button class="btn" id="restart">Take it again</button></div>
+  <p class="src">Framework: Messy Jobs, p. 76, 100 to 132. Art NFT traders: DappRadar via CryptoPotato, Apr. 2025. Concert-goers: Live Nation 10-K filings 2019 to 2025. Curve and Venn are schematic.</p>
+</div>
+</section>
+
+<script>
+{
+const Q=[
+ {key:"Elastic demand",q:"If my work got 10x cheaper and faster, would my company or clients want a lot more of it?",help:"Think about who uses what you make: your boss, other teams, clients. If code, reports, analyses or audits took a tenth of the time, would they ask for more, or need fewer people for the same amount?",img:"crowd",cap:"Cheaper can mean bigger, if demand stretches.",
+  o:[{t:"Yes, a lot more",s:"There's a backlog of projects, features or analysis nobody has time for",g:1},{t:"Somewhat more",s:"Some extra requests, then it would level off",g:.5},{t:"No, about the same",s:"The amount of work is fixed, so fewer people would do it",g:0}]},
+ {key:"Barriers to entry",q:"Could a sharp newcomer with the same AI do my job within a year?",help:"Licenses, trust, relationships, physical skill and deep context all slow newcomers down.",img:"store",cap:"Easy entry competes pay away.",
+  o:[{t:"No, it takes years",s:"Credentials, trust or context that AI can't hand over",g:1},{t:"Maybe, with luck",s:"They'd get close but miss things for a while",g:.5},{t:"Yes, pretty easily",s:"With good AI tools most of my edge goes away",g:0}]},
+ {key:"Human premium",q:"Would my buyer pay more knowing a human did it?",help:"The premium holds when human origin is verifiable, you can feel the difference, and it says something about the buyer.",img:"gm",cap:"A machine's mistake is a bug. A grandmaster's is a tragedy.",
+  o:[{t:"Yes, clearly",s:"Being human is part of what they pay for",g:1},{t:"Some would",s:"It matters for part of the work or some clients",g:.5},{t:"No, they want the result",s:"Nobody cares who or what made it",g:0}]},
+ {key:"Where you sit",q:"On the curve, am I a star, a niche, or the middle?",help:"When everyone has the same tools, stars and niches gain. The local middle sags.",img:"star",cap:"When everyone has the same tools, the middle sags.",
+  o:[{t:"A star",s:"People seek me out by name, my reach is wide",g:1,pos:"star"},{t:"A niche",s:"I serve something few want, but they really want it",g:1,pos:"niche"},{t:"The middle",s:"Solid, local, similar to many others",g:0,pos:"middle"},{t:"Not sure",s:"Honestly, I can't tell yet",g:.5,pos:"unsure"}]},
+ {key:"Implementer",q:"Do I know how the work runs, what the tech does and who will block it?",help:"Tick every one you could explain to your boss tomorrow, or pick none. All three in one head is rare.",img:"subway",cap:"Three kinds of knowledge, rarely in one head.",multi:true,
+  o:[{t:"How the work really runs",s:"Procedural: the real steps, shortcuts and failure points",k:"proc"},{t:"What the tech really does",s:"Technological: what AI tools can and can't do today",k:"tech"},{t:"Who will block it",s:"Political: who loses, who signs off, who drags their feet",k:"pol"},{t:"None of these yet",s:"I'd struggle to explain any of the three",k:"none"}]}
+];
+const S={job:"",sector:"",i:0,a:[null,null,null,null,[]]};
+try{const s=JSON.parse(localStorage.getItem("fivq")||"null");if(s&&Array.isArray(s.a)&&s.a.length===5)Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem("fivq",JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const show=id=>{for(const s of document.querySelectorAll(".screen"))s.hidden=s.id!==id;window.scrollTo(0,0)};
+
+$("job").value=S.job||"";
+if(S.sector)$("sector").value=S.sector;
+
+const KN=()=>(S.a[4]||[]).filter(k=>k!=="none");
+const grade=i=>{const a=S.a[i];if(i===4){const n=KN().length;return n===3?1:n===2?.5:0}return a==null?null:Q[i].o[a].g};
+const label=i=>{const a=S.a[i];if(i===4)return KN().length?KN().length+" of 3 kinds":"None of the 3";return Q[i].o[a].t};
+const answered=i=>i===4?S.a[4].length>0:S.a[i]!=null;
+
+let lastI=-1;
+function renderQ(){
+ const q=Q[S.i],c=$("qcard");
+ if(lastI!==S.i){c.classList.remove("slide");void c.offsetWidth;c.classList.add("slide");lastI=S.i}
+ document.querySelectorAll("#bar i").forEach((b,k)=>b.classList.toggle("on",k<=S.i));
+ $("qtag").textContent=q.key;$("qcap").textContent=q.cap;
+ $("qnum").textContent=`Question ${S.i+1} of 5`;$("qtext").textContent=q.q;$("qhelp").textContent=q.help;
+ const o=$("opts");o.setAttribute("role",q.multi?"group":"radiogroup");
+ o.innerHTML=q.o.map((x,k)=>{const on=q.multi?S.a[4].includes(x.k):S.a[S.i]===k;return `<button class="opt${q.multi?" multi":""}" role="${q.multi?"checkbox":"radio"}" aria-checked="${on}" data-k="${k}"><span class="dot"></span><span><span class="t">${x.t}</span><span class="s">${x.s}</span></span></button>`}).join("");
+ $("back").disabled=false;$("next").hidden=S.i!==4;$("next").disabled=!answered(4);
+}
+$("opts").addEventListener("click",e=>{
+ const b=e.target.closest(".opt");if(!b)return;const k=+b.dataset.k,q=Q[S.i];
+ if(q.multi){const key=q.o[k].k;if(key==="none")S.a[4]=S.a[4].includes("none")?[]:["none"];else{const arr=S.a[4].filter(x=>x!=="none");const j=arr.indexOf(key);j<0?arr.push(key):arr.splice(j,1);S.a[4]=arr}}else S.a[S.i]=k;
+ save();renderQ();
+ if(!q.multi)setTimeout(()=>{if(S.i<4&&S.a[S.i]===k){S.i++;save();renderQ()}},380);
+});
+$("next").onclick=()=>{if(S.i<4){S.i++;save();renderQ()}else finish()};
+$("back").onclick=()=>{if(S.i>0){S.i--;renderQ()}else show("intro")};
+$("startForm").addEventListener("submit",e=>{e.preventDefault();S.job=$("job").value.trim();S.sector=$("sector").value||"";S.i=0;save();show("quiz");lastI=-1;renderQ()});
+$("restart").onclick=()=>{S.a=[null,null,null,null,[]];S.i=0;S.done=false;save();show("intro")};
+
+/* ---------- results ---------- */
+const COL=g=>g===1?"var(--good)":g===.5?"var(--mid)":"var(--bad)";
+const WORD=g=>g===1?"Strong":g===.5?"Mixed":"Weak";
+
+function finish(){
+ S.done=true;save();
+ show("result");
+ const gs=Q.map((_,i)=>grade(i));
+ const good=gs.filter(g=>g===1).length,mid=gs.filter(g=>g===.5).length,bad=gs.filter(g=>g===0).length;
+ const pts=gs.reduce((a,b)=>a+b,0);
+ const who=[S.job,S.sector&&S.sector!=="Other"?S.sector:""].filter(Boolean).join(", ");
+ $("rJob").textContent=who?"Results for: "+who:"Your results";
+ $("rHead").textContent=bad>=2?"Start moving now.":bad===1?"Solid, with one soft spot.":mid>=3?"Not safe, not stuck.":"You're well placed.";
+ $("rVerdict").innerHTML=bad>=2?`<b>${bad} weak answers.</b> The rule of thumb says two or more means your job is exposed. Good news: you get to pick the direction before someone picks it for you.`:bad===1?`<b>One weak answer.</b> Fix that one and you're in good shape. Keep an eye on the mixed ones.`:`<b>No more than ${mid} mixed answers and no weak ones.</b> Cheap AI likely helps you. Use the lead to grab more of the market.`;
+ const r=58,C=2*Math.PI*r,fr=pts/5;
+ $("ring").innerHTML=`<circle cx="75" cy="75" r="${r}" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="75" cy="75" r="${r}" fill="none" stroke="${bad>=2?"var(--bad)":bad===1?"var(--mid)":"var(--good)"}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*fr} ${C}" transform="rotate(-90 75 75)"/><text x="75" y="80" text-anchor="middle" font-size="38" font-family="PT Serif,Georgia,serif" fill="var(--ink)" style="stroke:none">${(+pts.toFixed(1))}</text><text x="75" y="102" text-anchor="middle" font-size="13" fill="var(--mute)" style="stroke:none">out of 5</text>`;
+ $("tally").innerHTML=[["Strong",good,"var(--good)"],["Mixed",mid,"var(--mid)"],["Weak",bad,"var(--bad)"]].map(([l,n,c])=>`<span><i style="background:${c}"></i>${l}: <b>${n}</b></span>`).join("");
+ $("answers").innerHTML=Q.map((q,i)=>`<div class="ans card"><span class="k">${i+1} · ${q.key}</span><span class="v">${esc(label(i))}</span><span class="pill" style="color:${COL(gs[i])};background:color-mix(in srgb,${COL(gs[i])} 14%,var(--card))">${WORD(gs[i])}</span></div>`).join("");
+ chapters(gs);
+ coach(gs,false);
+}
+
+/* static fallback advice */
+const ADV=[
+ ["Demand for your work stretches. As AI cuts your time per task, take on the backlog: more projects, deeper analysis, the work that always got cut for lack of time.","Demand grows a bit, then flattens. Use AI to free time, then point that time at higher value work, not just more of the same.","Demand is fixed, so cheaper work means fewer paid hours. Move toward the parts of the job where demand does grow, or where you set the price."],
+ ["Your moat is real. Keep it fresh: credentials, client trust and context are what stop newcomers from competing your pay away.","Newcomers could get close. Build what takes time: a track record, a network, deep domain knowledge they can't download.","Your edge is thin once everyone has the same AI. Stack a hard-to-copy layer on top: a license, a specialty, a relationship book."],
+ ["People pay for the human part. Make it visible: your name, your judgment, the face behind the work.","Some buyers care. Find out which ones and put more of your time there.","Buyers just want output. That work will get cheap. Shift toward tasks where a human in the room changes the outcome."]
+];
+function fallback(gs){
+ const pos=Q[3].o[S.a[3]].pos;
+ const curve={star:"You're a star. Same tools for everyone means your reach grows. Protect your name and spread wider.",niche:"You're in a niche. AI lets you find buyers everywhere, not just locally. Go narrower and go global.",middle:"You're in the middle, the part of the curve that sags. Pick a direction: become the name people search for, or the specialist for something few others do.",unsure:"You don't know where you sit. Find out this month: who would you lose a client to, and why?"}[pos];
+ const n=KN().length;
+ const impl=n===3?"You hold all three kinds of knowledge. That's rare. Raise your hand to lead AI rollout where you work.":n===2?"You hold two of three. Learn the missing one and you become the implementer your company needs.":"You hold "+(n?"one":"none")+" of the three. Start with how the work really runs, then learn what the tools do.";
+ const lines=[gs.filter(g=>g===0).length>=2?"Two or more weak answers. Time to move, not panic.":"You have more going for you than you might think.","## What your answers say",...[0,1,2].map(i=>"- "+ADV[i][S.a[i]]),"- "+curve,"- "+impl,"## Your next 90 days","- Write down the three tasks that take most of your week and test AI on each one.","- Pick one direction from above and tell your manager about it.","- Build one piece of proof: a project, a client win, or a teaching session for your team."];
+ return lines.join("\n");
+}
+
+function renderCoach(text,el){
+ const L=text.replace(/\*\*/g,"").replace(/—/g,", ").split(/\n+/).map(s=>s.trim()).filter(Boolean);
+ let h="",ul=false,first=true;
+ for(const l of L){
+  if(/^#{1,4}\s/.test(l)){if(ul){h+="</ul>";ul=false}h+=`<h3>${esc(l.replace(/^#+\s*/,""))}</h3>`;first=false;continue}
+  if(/^[-*•]\s/.test(l)){if(!ul){h+="<ul>";ul=true}h+=`<li>${esc(l.replace(/^[-*•]\s*/,""))}</li>`;continue}
+  if(ul){h+="</ul>";ul=false}
+  h+=`<p${first?' class="first"':""}>${esc(l)}</p>`;first=false;
+ }
+ if(ul)h+="</ul>";el.innerHTML=h;
+}
+
+let ctl=null;
+async function coach(gs){
+ const el=$("coachBody");
+ ctl?.abort();ctl=new AbortController();const my=ctl;
+ el.innerHTML=`<div class="thinking"><i></i><i></i><i></i><span>Your coach is reading your answers…</span></div>`;
+ $("regen").hidden=true;
+ let text="";
+ try{
+  const r=await fetch("/api/coach",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({job:S.job,sector:S.sector,a:S.a}),signal:my.signal});
+  if(!r.ok||!r.body)throw new Error("status "+r.status);
+  const rd=r.body.getReader(),dec=new TextDecoder();
+  for(;;){const {done,value}=await rd.read();if(done)break;text+=dec.decode(value,{stream:true});if(text.trim())renderCoach(text,el)}
+  if(!text.trim())throw new Error("empty");
+  $("regen").hidden=false;
+ }catch(e){
+  if(my.signal.aborted)return;
+  if(text.trim()){renderCoach(text,el);el.insertAdjacentHTML("beforeend",`<p class="note">The coach was cut off. Try a fresh take.</p>`);$("regen").hidden=false;return}
+  renderCoach(fallback(gs),el);
+  el.insertAdjacentHTML("beforeend",`<p class="note">Live coaching isn't available right now, so this is the built-in read of your answers.</p>`);
+ }
+}
+$("regen").onclick=()=>coach(Q.map((_,i)=>grade(i)));
+
+/* ---------- chapters ---------- */
+const lerp=(k,x)=>{for(let i=1;i<k.length;i++){if(x<=k[i][0]){const [x0,y0]=k[i-1],[x1,y1]=k[i],t=(x-x0)/(x1-x0),s=(1-Math.cos(Math.PI*t))/2;return y0+(y1-y0)*s}}return k[k.length-1][1]};
+const BEFORE=[[0,.6],[.15,.5],[.6,.46],[.72,.4],[.86,.06],[1,.04]];
+const AFTER=[[0,.97],[.08,.62],[.22,.36],[.5,.3],[.66,.36],[.76,.46],[1,.47]];
+let posKey="middle";
+function drawCurve(){
+ const box=$("curve"),s=box.querySelector("svg"),W=box.clientWidth,H=box.clientHeight;if(!W)return;
+ const m={l:34,r:12,t:24,b:40},w=W-m.l-m.r,h=H-m.t-m.b;
+ const X=x=>m.l+x*w,Y=y=>m.t+(1-y)*h,N=120;
+ const pb=[],pa=[];for(let i=0;i<=N;i++){const x=i/N;pb.push([X(x),Y(lerp(BEFORE,x))]);pa.push([X(x),Y(lerp(AFTER,x))])}
+ const path=p=>"M"+p.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join("L");
+ let regions="";let run=[],sign=0;
+ const flush=()=>{if(run.length>1){const top=run.map(i=>pa[i]),bot=run.map(i=>pb[i]).reverse();regions+=`<path d="${path(top.concat(bot))}Z" fill="${sign>0?"color-mix(in srgb,var(--blue) 22%,transparent)":"color-mix(in srgb,var(--bad) 18%,transparent)"}"/>`}run=[]};
+ for(let i=0;i<=N;i++){const d=lerp(AFTER,i/N)-lerp(BEFORE,i/N),sg=d>=0?1:-1;if(sg!==sign){if(run.length)run.push(i);flush();sign=sg}run.push(i)}flush();
+ const px={star:.035,middle:.42,niche:.9,unsure:.42}[posKey],py=lerp(AFTER,px);
+ const small=W<520;
+ s.innerHTML=`${regions}
+ <line x1="${m.l}" y1="${Y(0)}" x2="${W-m.r}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.5"/>
+ <line x1="${m.l}" y1="${Y(0)}" x2="${m.l}" y2="${m.t-8}" stroke="var(--ink)" stroke-width="1.5"/>
+ <text x="${m.l-12}" y="${Y(.5)}" transform="rotate(-90 ${m.l-12} ${Y(.5)})" text-anchor="middle" font-size="14" fill="var(--mute)">income</text>
+ <path d="${path(pb)}" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="6 5"/>
+ <path d="${path(pa)}" fill="none" stroke="var(--blue)" stroke-width="3.5"/>
+ <text x="${X(.08)}" y="${Y(.92)}" font-size="16" font-weight="700" fill="var(--blue)">Stars gain</text>
+ <text x="${X(.4)}" y="${Y(.39)+2}" text-anchor="middle" font-size="${small?14:16}" font-weight="700" fill="var(--bad)">The middle loses</text>
+ <text x="${X(.98)}" y="${Y(.62)}" text-anchor="end" font-size="16" font-weight="700" fill="var(--blue)">Niches gain</text>
+ <text x="${X(.62)}" y="${Y(.5)}" text-anchor="middle" font-size="14" fill="var(--mute)">before</text>
+ <text x="${X(.98)}" y="${Y(.53)}" text-anchor="end" font-size="14" fill="var(--blue)">after</text>
+ <text x="${m.l}" y="${H-12}" font-size="14" fill="var(--mute)">${small?"what all want":"what everyone wants"}</text>
+ <text x="${W-m.r}" y="${H-12}" text-anchor="end" font-size="14" fill="var(--mute)">${small?"what few want":"what only a few want"}</text>
+ <circle cx="${X(px)}" cy="${Y(py)}" r="16" fill="var(--ink)" opacity=".12"/>
+ <circle cx="${X(px)}" cy="${Y(py)}" r="8" fill="var(--ink)" stroke="var(--bg)" stroke-width="3"/>
+ <text x="${Math.min(Math.max(X(px),m.l+30),W-40)}" y="${Y(py)+34}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">${posKey==="unsure"?"You?":"You"}</text>`;
+}
+const roCurve=new ResizeObserver(drawCurve);roCurve.observe($("curve"));
+
+const CIRC=[{k:"proc",n:"How the work runs",sub:"procedural",x:-.5,y:-.32},{k:"tech",n:"What the tech does",sub:"technological",x:.5,y:-.32},{k:"pol",n:"Who will block it",sub:"political",x:0,y:.5}];
+function drawVenn(){
+ const box=$("venn"),s=box.querySelector("svg"),W=box.clientWidth,H=box.clientHeight;if(!W)return;
+ const R=Math.min(W*.24,(H-112)/2.86),cx=W/2,u=R*1.05,cy=68+.32*u+R;
+ const have=KN();
+ const cs=CIRC.map(c=>({...c,X:cx+c.x*u,Y:cy+c.y*u}));
+ let dx=cx,dy=cy+u*.12;
+ if(have.length===1){const c=cs.find(c=>c.k===have[0]);dx=c.X+(c.X-cx)*.55;dy=c.Y+(c.Y-cy)*.55}
+ else if(have.length===2){const a=cs.filter(c=>have.includes(c.k)),o=cs.find(c=>!have.includes(c.k));const mx=(a[0].X+a[1].X)/2,my=(a[0].Y+a[1].Y)/2;dx=mx+(mx-o.X)*.12;dy=my+(my-o.Y)*.12}
+ else if(have.length===0){dx=Math.min(W-30,cx+u*1.3);dy=cy+u*.9}
+ let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+ let dots="";for(let i=0;i<220;i++){const c=cs[i%3],a=rnd()*Math.PI*2,rr=Math.sqrt(rnd())*R*.92;dots+=`<circle cx="${(c.X+Math.cos(a)*rr).toFixed(1)}" cy="${(c.Y+Math.sin(a)*rr).toFixed(1)}" r="1.8" fill="var(--mute)" opacity=".45"/>`}
+ const lab=(c,i)=>{const on=have.includes(c.k),fill=on?"var(--blue)":"var(--ink)",ck=on?" ✓":"";
+  if(i===2){const ty=c.Y+R+22;return `<text x="${c.X}" y="${ty}" text-anchor="middle" font-size="15" font-weight="700" fill="${fill}">${c.n}${ck}</text><text x="${c.X}" y="${ty+17}" text-anchor="middle" font-size="13" fill="var(--mute)">${c.sub}</text>`}
+  const tx=i===0?4:W-4,anc=i===0?"start":"end",w=c.n.split(" "),l1=w.slice(0,3).join(" "),l2=w.slice(3).join(" ");
+  return `<text x="${tx}" y="16" text-anchor="${anc}" font-size="15" font-weight="700" fill="${fill}">${l1}</text><text x="${tx}" y="34" text-anchor="${anc}" font-size="15" font-weight="700" fill="${fill}">${l2}${ck}</text><text x="${tx}" y="51" text-anchor="${anc}" font-size="13" fill="var(--mute)">${c.sub}</text>`};
+ s.innerHTML=cs.map(c=>`<circle cx="${c.X}" cy="${c.Y}" r="${R}" fill="${have.includes(c.k)?"color-mix(in srgb,var(--blue) 12%,transparent)":"none"}" stroke="${have.includes(c.k)?"var(--blue)":"var(--line)"}" stroke-width="1.5"/>`).join("")+dots+cs.map(lab).join("")+
+ `<line x1="${cx}" y1="22" x2="${cx}" y2="${cy-u*.05}" stroke="var(--mid)" stroke-width="1.5"/><circle cx="${cx}" cy="${cy-u*.05}" r="5" fill="var(--mid)"/><text x="${cx}" y="16" text-anchor="middle" font-size="14" font-weight="700" fill="var(--mid)">implementer</text>`+
+ `<circle cx="${dx}" cy="${dy}" r="9" fill="var(--ink)" stroke="var(--bg)" stroke-width="3"/><text x="${dx>W-50?dx-15:dx+15}" y="${dy+5}" text-anchor="${dx>W-50?"end":"start"}" font-size="15" font-weight="800" fill="var(--ink)">You</text>`;
+}
+const roVenn=new ResizeObserver(drawVenn);roVenn.observe($("venn"));
+
+const rows=(arr,hit)=>arr.map(([t,s],i)=>`<div class="row${hit===i?" hit":""}"><span class="n">${i+1}</span><div><b>${t}${hit===i?'<span class="yours">you</span>':""}</b><span>${s}</span></div></div>`).join("");
+
+function chapters(gs){
+ posKey=Q[3].o[S.a[3]].pos;
+ const h1={star:"You're a star. The curve lifts you.",niche:"You're a niche. The curve lifts you.",middle:"You're in the middle, where the curve sags.",unsure:"You're not sure where you sit. Find out fast."}[posKey];
+ $("c1h").textContent=h1;
+ $("c1s").textContent="Once AI spreads, everyone has the same tools. Whether your pay then rises depends on where you sit on the attractiveness spectrum.";
+ const e=gs[0],b=gs[1];
+ $("c1rows").innerHTML=[["Elastic demand","Will cheaper, faster work bring more requests?",e],["Barriers to entry","Can new workers easily join and compete pay away?",b]].map(([t,s,g],i)=>`<div class="row"><span class="n">${i+1}</span><div><b>${t} <span class="yours" style="color:${COL(g)};background:color-mix(in srgb,${COL(g)} 14%,var(--card))">${WORD(g)}</span></b><span>${s} You said: ${esc(label(i))}.</span></div></div>`).join("");
+ const both=e===1&&b===1,none=e===0&&b===0;
+ $("c1you").textContent=(posKey==="middle"||posKey==="unsure")?(both?"You're in the middle, but your demand stretches and newcomers can't easily follow. That's the strong bundle: AI can actually lift your pay. Grab the extra demand before others do.":none?"Middle of the curve, fixed demand and easy entry. This is the most exposed spot. Pick a direction now: become a name people seek out, or go deep into a niche few can serve.":"Middle of the curve with one of the two conditions on your side. Work on the weak one: find new buyers that cheaper work unlocks, or build a moat newcomers can't cross."):(posKey==="star"?"Stars gain because the same tools let you reach everyone. Protect your reputation, it's the asset. Use AI to serve more people, not to cut corners.":"Niches gain because AI helps the few buyers who want you find you anywhere. Stay narrow, get visible, sell beyond your local market.");
+
+ const hp=gs[2];
+ $("c2h").textContent=hp===1?"Buyers pay for your human touch. That share should grow.":hp===.5?"Some buyers pay for the human touch. Find them.":"Your buyers want the result, not the human. Plan for that.";
+ $("c2tests").innerHTML=rows([["Verifiable","You can tell a human did it."],["Perceptible","You feel the difference."],["Expressive","It says something about you."]],-1);
+ $("c2forces").innerHTML=rows([["Falling goods prices","What gets cheap frees money for what doesn't."],["Richer buyers","The rich pay more for human presence."],["Baumol effect","Employers must pay human workers more to keep them."]],-1);
+ $("c2you").textContent=hp===1?"NFTs claimed a human premium nobody could feel, and collapsed. Concerts deliver one you can feel in your chest, and grew. Make sure your human part is the concert kind: visible, felt, and a signal for the buyer.":hp===.5?"Sort your work in two piles: the part buyers would pay more for because you did it, and the rest. Let AI take the rest. Spend your hours on the first pile.":"If nobody cares who did it, AI will set the price. Look for the slice of your work where a person in the room changes the result: advising, persuading, caring, taking the blame.";
+
+ const n=KN().length;
+ $("c3h").textContent=n===3?"You hold all three. You're the implementer.":n===2?"You hold two of three. One step from implementer.":n===1?"You hold one of three. There's a clear path in.":"You hold none of the three yet. Start with the work.";
+ const miss=CIRC.filter(c=>!KN().includes(c.k)).map(c=>c.n.toLowerCase());
+ $("c3you").textContent=n===3?"Few people sit in that center. Companies that find and promote people like you are the ones that will transform. Ask to lead a pilot.":"Missing: "+miss.join(", ")+". "+(n===2?"Close that gap and you're the person leadership needs.":"Pick one and learn it on a real project this quarter.");
+ drawCurve();drawVenn();
+}
+
+/* boot */
+if(S.done&&S.a.slice(0,4).every(x=>x!=null))finish();
+}
+</script>
+
+</body>
+</html>

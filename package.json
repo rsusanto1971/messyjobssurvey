@@ -1,0 +1,9 @@
+{
+  "name": "ai-job-check",
+  "private": true,
+  "type": "module",
+  "description": "Five-question AI job check with a Claude career coach, deployed on Netlify.",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0"
+  }
+}

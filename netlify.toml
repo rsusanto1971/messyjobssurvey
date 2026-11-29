@@ -1,0 +1,7 @@
+# Netlify config. Add ANTHROPIC_API_KEY under Site configuration > Environment variables to turn on the live coach.
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"

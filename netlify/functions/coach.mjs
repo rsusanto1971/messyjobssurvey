@@ -33,7 +33,7 @@ const Q = [
         ["The middle", "Solid, local, similar to many others", 0],
         ["Not sure", "Honestly, I can't tell yet", 0.5]] },
 ];
-const KNOW = { proc: "how the work runs", tech: "what the tech does", pol: "who will block it" };
+const KNOW = { proc: "how the work really runs", tech: "what AI tools can really do", pol: "who has to say yes" };
 const WORD = (g) => (g === 1 ? "Strong" : g === 0.5 ? "Mixed" : "Weak");
 
 function buildPrompt(body) {
@@ -51,7 +51,7 @@ function buildPrompt(body) {
   const known = [...new Set(picks.filter((k) => k in KNOW))];
   if (!known.length && !picks.includes("none")) return null;
   const g5 = known.length === 3 ? 1 : known.length === 2 ? 0.5 : 0;
-  lines.push(`5. Do I know how the work runs, what the tech does and who will block it? [Implementer] Answer: ${
+  lines.push(`5. Could I be the one who figures out how AI fits into my kind of work? [Implementer] Answer: ${
     known.length ? "knows: " + known.map((k) => KNOW[k]).join(", ") : "knows none of the three"}. Rating: ${WORD(g5)}.`);
 
   return `You are a warm but blunt career coach and teacher. A person just took a 5-question check on how exposed their job is to AI. Speak to them directly as "you".
@@ -66,7 +66,7 @@ Background framework (from the book Messy Jobs):
 - Once everyone has the same AI tools, stars and niche players gain income, the local middle loses, unless its edge was a reputation it can lose.
 - AI lifts the middle's pay only if demand is elastic (cheaper brings new buyers) and barriers to entry are high (newcomers can't easily join and compete pay away).
 - A human premium holds when human origin is verifiable, perceptible and expressive. Forces that grow the human share: falling goods prices, richer buyers, the Baumol effect.
-- Companies need implementers who hold procedural (how the work runs), technological (what the tech does) and political (who will block it) knowledge. 75 of 100 knowledge workers use AI at work, 59 with their own tools, and 60% of leaders say their company has no plan.
+- Whoever holds procedural (how the work really runs), technological (what AI tools can really do) and political (who has to say yes: boss, client, regulator, or the people whose work would change) knowledge becomes the implementer others lean on. That applies inside a company, on a small team, or with your own clients. Do not assume the person works in a large company or leads AI projects. 75 of 100 knowledge workers use AI at work, 59 with their own tools, and 60% of leaders say their company has no plan.
 - Rule: two or more weak answers means start moving now.
 
 Write about 350 words. Use plain, simple words. Short sentences. No jargon, no em dashes, no hype, no made-up statistics. Be specific to their job and sector if given: how fast AI is landing in that sector, its rules and regulators, who buys and signs off, and where the new roles are showing up there.

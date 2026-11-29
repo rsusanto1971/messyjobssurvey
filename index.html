@@ -173,7 +173,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Inter,
   <div class="wrap">
     <div class="how">
       <details class="card"><summary>How this works<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <div class="body"><p>The five questions come from the book Messy Jobs. Each one tests a force that decides whether cheap AI grows your pay or squeezes it: whether demand for your work stretches, whether newcomers can easily copy you, whether buyers pay extra for a human, where you sit between stars, the middle and niches, and whether you could lead AI change inside your company.</p><p>Each answer is rated strong, mixed or weak. Two or more weak answers means it's time to start moving.</p></div></details>
+        <div class="body"><p>The five questions come from the book Messy Jobs. Each one tests a force that decides whether cheap AI grows your pay or squeezes it: whether demand for your work stretches, whether newcomers can easily copy you, whether buyers pay extra for a human, where you sit between stars, the middle and niches, and and whether you could be the one who figures out how AI fits into your kind of work.</p><p>Each answer is rated strong, mixed or weak. Two or more weak answers means it's time to start moving.</p></div></details>
       <details class="card"><summary>What this assumes<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body"><p>This is a quick personal read, not a forecast. The ratings are only as good as your honest answers. The coach's advice is written by Claude from your answers. Your answers are sent to write that advice and this site doesn't store them.</p></div></details>
     </div>
@@ -293,9 +293,9 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Inter,
 
   <!-- Chapter 3 -->
   <div class="chapter">
-    <p class="chap-k">Inside the company</p>
+    <p class="chap-k">Making AI work</p>
     <h2 id="c3h"></h2>
-    <p class="chap-sub">Leaders need three kinds of knowledge to make AI work, and they are rarely in one head. Companies that find and promote the people who hold all three will be the ones that transform.</p>
+    <p class="chap-sub">Whoever knows how the work runs, what the tools can do, and who has to say yes becomes the person others lean on. That's true inside a company, on a small team, or with your own clients. All three in one head is rare.</p>
     <div class="cols" style="align-items:center">
       <div class="fig venn" id="venn"><svg></svg></div>
       <div class="box"><h3>What this means for you</h3><p id="c3you"></p></div>
@@ -318,8 +318,8 @@ const Q=[
   o:[{t:"Yes, clearly",s:"Being human is part of what they pay for",g:1},{t:"Some would",s:"It matters for part of the work or some clients",g:.5},{t:"No, they want the result",s:"Nobody cares who or what made it",g:0}]},
  {key:"Where you sit",q:"On the curve, am I a star, a niche, or the middle?",help:"When everyone has the same tools, stars and niches gain. The local middle sags.",img:"star",cap:"When everyone has the same tools, the middle sags.",
   o:[{t:"A star",s:"People seek me out by name, my reach is wide",g:1,pos:"star"},{t:"A niche",s:"I serve something few want, but they really want it",g:1,pos:"niche"},{t:"The middle",s:"Solid, local, similar to many others",g:0,pos:"middle"},{t:"Not sure",s:"Honestly, I can't tell yet",g:.5,pos:"unsure"}]},
- {key:"Implementer",q:"Do I know how the work runs, what the tech does and who will block it?",help:"Tick every one you could explain to your boss tomorrow, or pick none. All three in one head is rare.",img:"subway",cap:"Three kinds of knowledge, rarely in one head.",multi:true,
-  o:[{t:"How the work really runs",s:"Procedural: the real steps, shortcuts and failure points",k:"proc"},{t:"What the tech really does",s:"Technological: what AI tools can and can't do today",k:"tech"},{t:"Who will block it",s:"Political: who loses, who signs off, who drags their feet",k:"pol"},{t:"None of these yet",s:"I'd struggle to explain any of the three",k:"none"}]}
+ {key:"Implementer",q:"Could I be the one who figures out how AI fits into my kind of work?",help:"You don't need a title for this. It counts for your own job, your team or your clients. Tick each one you could explain to someone tomorrow.",img:"subway",cap:"Three kinds of knowledge, rarely in one head.",multi:true,
+  o:[{t:"I know how the work really runs",s:"The real steps, shortcuts and where things break",k:"proc"},{t:"I know what AI tools can really do",s:"I've tried them on real tasks, not just demos",k:"tech"},{t:"I know who has to say yes",s:"Boss, client, regulator, or the people whose work would change",k:"pol"},{t:"None of these yet",s:"I'd struggle to explain any of the three",k:"none"}]}
 ];
 const S={job:"",sector:"",i:0,a:[null,null,null,null,[]]};
 try{const s=JSON.parse(localStorage.getItem("fivq")||"null");if(s&&Array.isArray(s.a)&&s.a.length===5)Object.assign(S,s)}catch(e){}
@@ -390,7 +390,7 @@ function fallback(gs){
  const pos=Q[3].o[S.a[3]].pos;
  const curve={star:"You're a star. Same tools for everyone means your reach grows. Protect your name and spread wider.",niche:"You're in a niche. AI lets you find buyers everywhere, not just locally. Go narrower and go global.",middle:"You're in the middle, the part of the curve that sags. Pick a direction: become the name people search for, or the specialist for something few others do.",unsure:"You don't know where you sit. Find out this month: who would you lose a client to, and why?"}[pos];
  const n=KN().length;
- const impl=n===3?"You hold all three kinds of knowledge. That's rare. Raise your hand to lead AI rollout where you work.":n===2?"You hold two of three. Learn the missing one and you become the implementer your company needs.":"You hold "+(n?"one":"none")+" of the three. Start with how the work really runs, then learn what the tools do.";
+ const impl=n===3?"You hold all three kinds of knowledge. That's rare. Be the one who shows your team or clients how AI fits the work.":n===2?"You hold two of three. Learn the missing one and you become the person others lean on for AI.":"You hold "+(n?"one":"none")+" of the three. Start with how the work really runs, then try AI tools on real tasks.";
  const lines=[gs.filter(g=>g===0).length>=2?"Two or more weak answers. Time to move, not panic.":"You have more going for you than you might think.","## What your answers say",...[0,1,2].map(i=>"- "+ADV[i][S.a[i]]),"- "+curve,"- "+impl,"## Your next 90 days","- Write down the three tasks that take most of your week and test AI on each one.","- Pick one direction from above and tell your manager about it.","- Build one piece of proof: a project, a client win, or a teaching session for your team."];
  return lines.join("\n");
 }
@@ -465,7 +465,7 @@ function drawCurve(){
 }
 const roCurve=new ResizeObserver(drawCurve);roCurve.observe($("curve"));
 
-const CIRC=[{k:"proc",n:"How the work runs",sub:"procedural",x:-.5,y:-.32},{k:"tech",n:"What the tech does",sub:"technological",x:.5,y:-.32},{k:"pol",n:"Who will block it",sub:"political",x:0,y:.5}];
+const CIRC=[{k:"proc",n:"How the work runs",m:"how the work runs",sub:"procedural",x:-.5,y:-.32},{k:"tech",n:"What AI tools can do",m:"what AI tools can do",sub:"technological",x:.5,y:-.32},{k:"pol",n:"Who has to say yes",m:"who has to say yes",sub:"political",x:0,y:.5}];
 function drawVenn(){
  const box=$("venn"),s=box.querySelector("svg"),W=box.clientWidth,H=box.clientHeight;if(!W)return;
  const R=Math.min(W*.24,(H-112)/2.86),cx=W/2,u=R*1.05,cy=68+.32*u+R;
@@ -507,8 +507,8 @@ function chapters(gs){
 
  const n=KN().length;
  $("c3h").textContent=n===3?"You hold all three. You're the implementer.":n===2?"You hold two of three. One step from implementer.":n===1?"You hold one of three. There's a clear path in.":"You hold none of the three yet. Start with the work.";
- const miss=CIRC.filter(c=>!KN().includes(c.k)).map(c=>c.n.toLowerCase());
- $("c3you").textContent=n===3?"Few people sit in that center. Companies that find and promote people like you are the ones that will transform. Ask to lead a pilot.":"Missing: "+miss.join(", ")+". "+(n===2?"Close that gap and you're the person leadership needs.":"Pick one and learn it on a real project this quarter.");
+ const miss=CIRC.filter(c=>!KN().includes(c.k)).map(c=>c.m);
+ $("c3you").textContent=n===3?"Few people sit in that center. Offer to show your team or clients how AI fits the work. Run one small pilot and share what you learn.":"Missing: "+miss.join(", ")+". "+(n===2?"Close that gap and you're the person others lean on.":"Pick one and learn it on a real project this quarter.");
  drawCurve();drawVenn();
 }
 

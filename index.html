@@ -387,8 +387,8 @@ const ADV=[
  ["People pay for the human part. Make it visible: your name, your judgment, the face behind the work.","Some buyers care. Find out which ones and put more of your time there.","Buyers just want output. That work will get cheap. Shift toward tasks where a human in the room changes the outcome."]
 ];
 function fallback(gs){
- const pos=Q[3].o[S.a[3]].pos;
- const curve={star:"You're a star. Same tools for everyone means your reach grows. Protect your name and spread wider.",niche:"You're in a niche. AI lets you find buyers everywhere, not just locally. Go narrower and go global.",middle:"You're in the middle, the part of the curve that sags. Pick a direction: become the name people search for, or the specialist for something few others do.",unsure:"You don't know where you sit. Find out this month: who would you lose a client to, and why?"}[pos];
+ const P=place(),pos=P.self;
+ const curve=P.slip?`You said ${SELFNAME[P.self]}, but ${P.reasons.join(" and ")}. That pulls you toward the middle of the curve. Build a name people ask for, or go deeper into a niche few can serve.`:{star:"You're a star. Same tools for everyone means your reach grows. Protect your name and spread wider.",niche:"You're in a niche. AI lets you find buyers everywhere, not just locally. Go narrower and go global.",middle:"You're in the middle, the part of the curve that sags. Pick a direction: become the name people search for, or the specialist for something few others do.",unsure:"You don't know where you sit. Find out this month: who would you lose a client to, and why?"}[pos];
  const n=KN().length;
  const impl=n===3?"You hold all three kinds of knowledge. That's rare. Be the one who shows your team or clients how AI fits the work.":n===2?"You hold two of three. Learn the missing one and you become the person others lean on for AI.":"You hold "+(n?"one":"none")+" of the three. Start with how the work really runs, then try AI tools on real tasks.";
  const lines=[gs.filter(g=>g===0).length>=2?"Two or more weak answers. Time to move, not panic.":"You have more going for you than you might think.","## What your answers say",...[0,1,2].map(i=>"- "+ADV[i][S.a[i]]),"- "+curve,"- "+impl,"## Your next 90 days","- Write down the three tasks that take most of your week and test AI on each one.","- Pick one direction from above and tell your manager about it.","- Build one piece of proof: a project, a client win, or a teaching session for your team."];
@@ -434,8 +434,18 @@ $("regen").onclick=()=>coach(Q.map((_,i)=>grade(i)));
 const lerp=(k,x)=>{for(let i=1;i<k.length;i++){if(x<=k[i][0]){const [x0,y0]=k[i-1],[x1,y1]=k[i],t=(x-x0)/(x1-x0),s=(1-Math.cos(Math.PI*t))/2;return y0+(y1-y0)*s}}return k[k.length-1][1]};
 const BEFORE=[[0,.6],[.15,.5],[.6,.46],[.72,.4],[.86,.06],[1,.04]];
 const AFTER=[[0,.97],[.08,.62],[.22,.36],[.5,.3],[.66,.36],[.76,.46],[1,.47]];
+const SELFNAME={star:"a star",niche:"a niche",middle:"the middle",unsure:"not sure"};
+function place(){
+ const self=Q[3].o[S.a[3]].pos,X0={star:.035,middle:.42,niche:.9,unsure:.42}[self];
+ const b=grade(1),h=grade(2),moat=(b+h)/2,pull=(self==="star"||self==="niche")?1-moat:0;
+ const reasons=[];
+ if(b<1)reasons.push(b===0?"a sharp newcomer with AI could do your work":"newcomers with AI could get close to your work");
+ if(h<1)reasons.push(h===0?"buyers don't pay extra for a human":"only some buyers pay extra for a human");
+ return {self,X0,x:X0+(.42-X0)*pull*.9,pull,slip:pull>0,key:pull>=.75?"middle":self,reasons};
+}
 let posKey="middle";
 function drawCurve(){
+ if(S.a[3]==null)return;
  const box=$("curve"),s=box.querySelector("svg"),W=box.clientWidth,H=box.clientHeight;if(!W)return;
  const m={l:34,r:12,t:24,b:40},w=W-m.l-m.r,h=H-m.t-m.b;
  const X=x=>m.l+x*w,Y=y=>m.t+(1-y)*h,N=120;
@@ -444,7 +454,11 @@ function drawCurve(){
  let regions="";let run=[],sign=0;
  const flush=()=>{if(run.length>1){const top=run.map(i=>pa[i]),bot=run.map(i=>pb[i]).reverse();regions+=`<path d="${path(top.concat(bot))}Z" fill="${sign>0?"color-mix(in srgb,var(--blue) 22%,transparent)":"color-mix(in srgb,var(--bad) 18%,transparent)"}"/>`}run=[]};
  for(let i=0;i<=N;i++){const d=lerp(AFTER,i/N)-lerp(BEFORE,i/N),sg=d>=0?1:-1;if(sg!==sign){if(run.length)run.push(i);flush();sign=sg}run.push(i)}flush();
- const px={star:.035,middle:.42,niche:.9,unsure:.42}[posKey],py=lerp(AFTER,px);
+ const P=place(),px=P.x,py=lerp(AFTER,px),gx=P.X0,gy=lerp(AFTER,gx),ghost=P.slip&&Math.abs(X(gx)-X(px))>36;
+ let arrow="";
+ if(ghost){const ax=X(gx),ay=Y(gy),bx=X(px),by=Y(py),d=Math.hypot(bx-ax,by-ay),ux=(bx-ax)/d,uy=(by-ay)/d,sx=ax+ux*13,sy=ay+uy*13,ex=bx-ux*16,ey=by-uy*16;
+  arrow=`<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M${ex+ux*2},${ey+uy*2}L${ex-ux*9-uy*5},${ey-uy*9+ux*5}L${ex-ux*9+uy*5},${ey-uy*9-ux*5}Z" fill="var(--ink)"/><circle cx="${ax}" cy="${ay}" r="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 2"/><text x="${P.self==="niche"?ax:W<520?ax-8:ax+14}" y="${P.self==="niche"?ay+28:W<520?ay-14:ay+5}" text-anchor="${P.self==="niche"?"middle":"start"}" font-size="14" font-weight="600" fill="var(--mute)">You said</text>`}
+ const gs1=ghost&&P.self==="star",starX=gs1?(W<520?.2:.16):.08,starY=gs1?(W<520?.8:.84):.92,midX=gs1?.56:.4;
  const small=W<520;
  s.innerHTML=`${regions}
  <line x1="${m.l}" y1="${Y(0)}" x2="${W-m.r}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.5"/>
@@ -452,16 +466,17 @@ function drawCurve(){
  <text x="${m.l-12}" y="${Y(.5)}" transform="rotate(-90 ${m.l-12} ${Y(.5)})" text-anchor="middle" font-size="14" fill="var(--mute)">income</text>
  <path d="${path(pb)}" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="6 5"/>
  <path d="${path(pa)}" fill="none" stroke="var(--blue)" stroke-width="3.5"/>
- <text x="${X(.08)}" y="${Y(.92)}" font-size="16" font-weight="700" fill="var(--blue)">Stars gain</text>
- <text x="${X(.4)}" y="${Y(.39)+2}" text-anchor="middle" font-size="${small?14:16}" font-weight="700" fill="var(--bad)">The middle loses</text>
+ <text x="${X(starX)}" y="${Y(starY)}" font-size="16" font-weight="700" fill="var(--blue)">Stars gain</text>
+ <text x="${X(midX)}" y="${Y(.39)+2}" text-anchor="middle" font-size="${small?14:16}" font-weight="700" fill="var(--bad)">The middle loses</text>
  <text x="${X(.98)}" y="${Y(.62)}" text-anchor="end" font-size="16" font-weight="700" fill="var(--blue)">Niches gain</text>
  <text x="${X(.62)}" y="${Y(.5)}" text-anchor="middle" font-size="14" fill="var(--mute)">before</text>
  <text x="${X(.98)}" y="${Y(.53)}" text-anchor="end" font-size="14" fill="var(--blue)">after</text>
  <text x="${m.l}" y="${H-12}" font-size="14" fill="var(--mute)">${small?"what all want":"what everyone wants"}</text>
  <text x="${W-m.r}" y="${H-12}" text-anchor="end" font-size="14" fill="var(--mute)">${small?"what few want":"what only a few want"}</text>
+ ${arrow}
  <circle cx="${X(px)}" cy="${Y(py)}" r="16" fill="var(--ink)" opacity=".12"/>
  <circle cx="${X(px)}" cy="${Y(py)}" r="8" fill="var(--ink)" stroke="var(--bg)" stroke-width="3"/>
- <text x="${Math.min(Math.max(X(px),m.l+30),W-40)}" y="${Y(py)+34}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">${posKey==="unsure"?"You?":"You"}</text>`;
+ <text x="${Math.min(Math.max(X(px),m.l+30),W-40)}" y="${Y(py)+34}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">${P.self==="unsure"?"You?":"You"}</text>`;
 }
 const roCurve=new ResizeObserver(drawCurve);roCurve.observe($("curve"));
 
@@ -490,14 +505,14 @@ const roVenn=new ResizeObserver(drawVenn);roVenn.observe($("venn"));
 const rows=(arr,hit)=>arr.map(([t,s],i)=>`<div class="row${hit===i?" hit":""}"><span class="n">${i+1}</span><div><b>${t}${hit===i?'<span class="yours">you</span>':""}</b><span>${s}</span></div></div>`).join("");
 
 function chapters(gs){
- posKey=Q[3].o[S.a[3]].pos;
- const h1={star:"You're a star. The curve lifts you.",niche:"You're a niche. The curve lifts you.",middle:"You're in the middle, where the curve sags.",unsure:"You're not sure where you sit. Find out fast."}[posKey];
+ const P=place();posKey=P.key;
+ const h1=P.slip?(P.key==="middle"?`You said ${SELFNAME[P.self]}. Your answers put you closer to the middle.`:`You said ${SELFNAME[P.self]}, but you're sliding toward the middle.`):{star:"You're a star. The curve lifts you.",niche:"You're a niche. The curve lifts you.",middle:"You're in the middle, where the curve sags.",unsure:"You're not sure where you sit. Find out fast."}[P.self];
  $("c1h").textContent=h1;
  $("c1s").textContent="Once AI spreads, everyone has the same tools. Whether your pay then rises depends on where you sit on the attractiveness spectrum.";
  const e=gs[0],b=gs[1];
  $("c1rows").innerHTML=[["Elastic demand","Will cheaper, faster work bring more requests?",e],["Barriers to entry","Can new workers easily join and compete pay away?",b]].map(([t,s,g],i)=>`<div class="row"><span class="n">${i+1}</span><div><b>${t} <span class="yours" style="color:${COL(g)};background:color-mix(in srgb,${COL(g)} 14%,var(--card))">${WORD(g)}</span></b><span>${s} You said: ${esc(label(i))}.</span></div></div>`).join("");
  const both=e===1&&b===1,none=e===0&&b===0;
- $("c1you").textContent=(posKey==="middle"||posKey==="unsure")?(both?"You're in the middle, but your demand stretches and newcomers can't easily follow. That's the strong bundle: AI can actually lift your pay. Grab the extra demand before others do.":none?"Middle of the curve, fixed demand and easy entry. This is the most exposed spot. Pick a direction now: become a name people seek out, or go deep into a niche few can serve.":"Middle of the curve with one of the two conditions on your side. Work on the weak one: find new buyers that cheaper work unlocks, or build a moat newcomers can't cross."):(posKey==="star"?"Stars gain because the same tools let you reach everyone. Protect your reputation, it's the asset. Use AI to serve more people, not to cut corners.":"Niches gain because AI helps the few buyers who want you find you anywhere. Stay narrow, get visible, sell beyond your local market.");
+ $("c1you").textContent=P.slip?`A ${P.self} spot only holds if what makes you special is hard to copy. Your answers say ${P.reasons.join(" and ")}. Once everyone has the same AI tools, that pulls you toward the middle. To climb back, build a name people ask for, or go deep into a niche few others can serve.`:(posKey==="middle"||posKey==="unsure")?(both?"You're in the middle, but your demand stretches and newcomers can't easily follow. That's the strong bundle: AI can actually lift your pay. Grab the extra demand before others do.":none?"Middle of the curve, fixed demand and easy entry. This is the most exposed spot. Pick a direction now: become a name people seek out, or go deep into a niche few can serve.":"Middle of the curve with one of the two conditions on your side. Work on the weak one: find new buyers that cheaper work unlocks, or build a moat newcomers can't cross."):(posKey==="star"?"Stars gain because the same tools let you reach everyone. Protect your reputation, it's the asset. Use AI to serve more people, not to cut corners.":"Niches gain because AI helps the few buyers who want you find you anywhere. Stay narrow, get visible, sell beyond your local market.");
 
  const hp=gs[2];
  $("c2h").textContent=hp===1?"Buyers pay for your human touch. That share should grow.":hp===.5?"Some buyers pay for the human touch. Find them.":"Your buyers want the result, not the human. Plan for that.";

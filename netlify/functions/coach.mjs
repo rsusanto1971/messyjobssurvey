@@ -35,6 +35,20 @@ const Q = [
 ];
 const KNOW = { proc: "how the work really runs", tech: "what AI tools can really do", pol: "who has to say yes" };
 const WORD = (g) => (g === 1 ? "Strong" : g === 0.5 ? "Mixed" : "Weak");
+const POS = ["a star", "a niche", "the middle", "not sure"];
+
+// Same rule as the page's curve: a star or niche whose work is easy to copy (Q2)
+// or carries no human premium (Q3) gets pulled toward the middle.
+function placement(a) {
+  const self = a[3], b = Q[1].o[a[1]][2], h = Q[2].o[a[2]][2];
+  const pull = self <= 1 ? 1 - (b + h) / 2 : 0;
+  const reasons = [];
+  if (b < 1) reasons.push(b === 0 ? "a sharp newcomer with AI could do your work" : "newcomers with AI could get close to your work");
+  if (h < 1) reasons.push(h === 0 ? "buyers don't pay extra for a human" : "only some buyers pay extra for a human");
+  return `Where the page places them on the stars / middle / niches curve: they placed themselves as ${POS[self]}. ${
+    pull > 0 ? `Because ${reasons.join(" and ")}, the page moves them ${pull >= 0.75 ? "to the middle" : "part way toward the middle"} of the curve.` : "The page keeps them there."
+  } Keep your read consistent with this placement.`;
+}
 
 function buildPrompt(body) {
   if (!body || typeof body !== "object" || !Array.isArray(body.a) || body.a.length !== 5) return null;
@@ -61,6 +75,8 @@ Their sector: ${sector || "not given"}
 
 Their answers:
 ${lines.join("\n")}
+
+${placement(body.a)}
 
 Background framework (from the book Messy Jobs):
 - Once everyone has the same AI tools, stars and niche players gain income, the local middle loses, unless its edge was a reputation it can lose.

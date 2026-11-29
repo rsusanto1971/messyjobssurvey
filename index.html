@@ -149,6 +149,18 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Inter,
 .again{margin-top:56px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:20px 24px}
 .again h3{font-size:21px}
 .src{margin-top:24px;font-size:12px;color:var(--tert);line-height:1.5}
+.tests-h{margin-top:28px}
+.tests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.test{display:grid;gap:8px;align-content:start}
+.test h3{margin:0}
+.th{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.test .q{font-size:13px;color:var(--tert)}
+.meter{display:flex;gap:4px;align-items:center}
+.meter i{width:22px;height:6px;border-radius:3px;background:var(--line)}
+.meter b{font-size:13px;font-weight:600;margin-left:6px}
+.test .r{font-size:14px;color:var(--mute)}
+.skel{display:block;height:10px;border-radius:5px;background:var(--line);margin-top:8px;animation:pulse 1.2s infinite}
+@media(max-width:760px){.tests{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){
 .hero,.cols,.fields{grid-template-columns:minmax(0,1fr)}
 .answers{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
@@ -264,31 +276,10 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Inter,
   <div class="chapter">
     <p class="chap-k">The human premium</p>
     <h2 id="c2h"></h2>
-    <p class="chap-sub">Some jobs depend fully on human supply or human demand. That share of the economy will very probably grow strongly.</p>
-    <div class="cols">
-      <div class="box">
-        <h3>Two human premiums, two fates</h3>
-        <div class="dumb">
-          <div class="db"><div class="top"><span>Art NFT traders per year</span><em style="color:var(--bad)">−86%</em></div>
-            <div class="track"><div class="fill" style="left:14.4%;width:85.6%;background:color-mix(in srgb,var(--bad) 30%,transparent)"></div><div class="end" style="left:100%;background:var(--mute)"></div><div class="end" style="left:14.4%;background:var(--bad)"></div></div>
-            <div class="ends"><span>76,000 in 2024</span><span>529,000 in 2022</span></div></div>
-          <div class="db"><div class="top"><span>Live Nation concert-goers per year</span><em style="color:var(--good)">+62%</em></div>
-            <div class="track"><div class="fill" style="left:61.6%;width:38.4%;background:color-mix(in srgb,var(--good) 30%,transparent)"></div><div class="end" style="left:61.6%;background:var(--mute)"></div><div class="end" style="left:100%;background:var(--good)"></div></div>
-            <div class="ends"><span>98M in 2019</span><span>159M in 2025</span></div></div>
-        </div>
-        <p class="note">Art NFT sales were $2.9B in 2021, down 93% by 2024. Live Nation drew 151M fans at 54,000 shows in 2024. Bars scaled to each series' peak.</p>
-        <h3 style="margin-top:24px">Humans value mistakes differently</h3>
-        <div class="chess">
-          <p class="tri">Machine: a boring bug</p>
-          <p class="tri">Grandmaster: a fascinating tragedy</p>
-        </div>
-      </div>
-      <div class="box" style="display:grid;gap:22px;align-content:start">
-        <div><h3>The premium holds if human origin is</h3><div class="rows" id="c2tests"></div></div>
-        <div><h3>Three forces that could grow the human share</h3><div class="rows" id="c2forces"></div></div>
-        <p id="c2you" style="border-top:1px solid var(--line);padding-top:16px"></p>
-      </div>
-    </div>
+    <p class="chap-sub" id="c2x"></p>
+    <h3 class="tests-h">Does the human premium hold for your job?</h3>
+    <div class="tests" id="c2tests"></div>
+    <p class="note" id="c2note"></p>
   </div>
 
   <!-- Chapter 3 -->
@@ -303,7 +294,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Inter,
   </div>
 
   <div class="again card"><h3>Two or more bad answers? Start moving now.</h3><button class="btn" id="restart">Take it again</button></div>
-  <p class="src">Framework: Messy Jobs, p. 76, 100 to 132. Art NFT traders: DappRadar via CryptoPotato, Apr. 2025. Concert-goers: Live Nation 10-K filings 2019 to 2025. Curve and Venn are schematic.</p>
+  <p class="src">Framework: Messy Jobs, p. 76, 100 to 132. Curve and Venn are schematic. Human premium ratings are a quick read, not research.</p>
 </div>
 </section>
 
@@ -431,6 +422,28 @@ async function coach(gs){
 $("regen").onclick=()=>coach(Q.map((_,i)=>grade(i)));
 
 /* ---------- chapters ---------- */
+const TESTS=[["verifiable","Verifiable","Can a buyer tell a human did it?"],["perceptible","Perceptible","Can they feel the difference?"],["expressive","Expressive","Does choosing a human say something about them?"]];
+const PFB={
+ verifiable:["Your buyers can see your name on the work and know you did it.","Some of your work carries your name. Much of it could come from anyone.","Buyers can't tell, and don't check, whether a person or a tool did it."],
+ perceptible:["Buyers notice the difference when you do it yourself.","Some buyers notice a difference. Others don't.","The result looks the same either way."],
+ expressive:["Picking you says something about the buyer's standards.","For some clients, using a person signals care.","Nobody gains status from a human doing this work."]};
+const PEX=["People pay for the part only a person can give. Keep that part visible: your name, your judgment, the face behind the work.","Some of your work carries a human premium and some doesn't. Put your hours into the first pile and let AI take the rest.","If nobody cares who did it, AI will set the price. Look for the slice of your work where a person in the room changes the result: advising, persuading, caring, taking the blame."];
+function renderPremium(d,note){
+ if(d)$("c2x").textContent=d.explanation;else $("c2x").innerHTML='<span class="skel" style="width:85%"></span><span class="skel" style="width:60%"></span>';
+ $("c2tests").innerHTML=TESTS.map(([k,n,q])=>{const t=d&&d[k];const g=t?{Strong:1,Mixed:.5,Weak:0}[t.rating]:null;const c=g==null?"var(--tert)":COL(g);const seg=g==null?0:g===1?3:g===.5?2:1;
+  return `<div class="box test"><div class="th"><h3>${n}</h3><div class="meter">${[0,1,2].map(i=>`<i style="${i<seg?"background:"+c:""}"></i>`).join("")}<b style="color:${c}">${t?esc(t.rating):"Rating…"}</b></div></div><p class="q">${q}</p>${t?`<p class="r">${esc(t.reason)}</p>`:'<span class="skel"></span><span class="skel" style="width:70%"></span>'}</div>`}).join("");
+ $("c2note").textContent=note||"";
+}
+function premiumFallback(){const k=S.a[2],d={explanation:PEX[k]};for(const [key] of TESTS)d[key]={rating:["Strong","Mixed","Weak"][k],reason:PFB[key][k]};return d}
+function cleanPremium(d){if(!d||typeof d!=="object"||typeof d.explanation!=="string")return null;const o={explanation:d.explanation.slice(0,800)};for(const [k] of TESTS){const t=d[k];if(!t||!["Strong","Mixed","Weak"].includes(t.rating)||typeof t.reason!=="string")return null;o[k]={rating:t.rating,reason:t.reason.slice(0,500)}}return o}
+let pctl=null;
+async function premium(){
+ pctl?.abort();pctl=new AbortController();const my=pctl;
+ renderPremium(null,"");
+ try{const d=cleanPremium(await premiumAI(my.signal));if(!d)throw 0;if(my.signal.aborted)return;renderPremium(d,"Rated by Claude for your job and answers.")}
+ catch(e){if(my.signal.aborted)return;renderPremium(premiumFallback(),"Rated from your answer to question 3. The live rating isn't available right now.")}
+}
+async function premiumAI(signal){const r=await fetch("/api/premium",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({job:S.job,sector:S.sector,a:S.a}),signal});if(!r.ok)throw 0;return await r.json()}
 const lerp=(k,x)=>{for(let i=1;i<k.length;i++){if(x<=k[i][0]){const [x0,y0]=k[i-1],[x1,y1]=k[i],t=(x-x0)/(x1-x0),s=(1-Math.cos(Math.PI*t))/2;return y0+(y1-y0)*s}}return k[k.length-1][1]};
 const BEFORE=[[0,.6],[.15,.5],[.6,.46],[.72,.4],[.86,.06],[1,.04]];
 const AFTER=[[0,.97],[.08,.62],[.22,.36],[.5,.3],[.66,.36],[.76,.46],[1,.47]];
@@ -516,9 +529,7 @@ function chapters(gs){
 
  const hp=gs[2];
  $("c2h").textContent=hp===1?"Buyers pay for your human touch. That share should grow.":hp===.5?"Some buyers pay for the human touch. Find them.":"Your buyers want the result, not the human. Plan for that.";
- $("c2tests").innerHTML=rows([["Verifiable","You can tell a human did it."],["Perceptible","You feel the difference."],["Expressive","It says something about you."]],-1);
- $("c2forces").innerHTML=rows([["Falling goods prices","What gets cheap frees money for what doesn't."],["Richer buyers","The rich pay more for human presence."],["Baumol effect","Employers must pay human workers more to keep them."]],-1);
- $("c2you").textContent=hp===1?"NFTs claimed a human premium nobody could feel, and collapsed. Concerts deliver one you can feel in your chest, and grew. Make sure your human part is the concert kind: visible, felt, and a signal for the buyer.":hp===.5?"Sort your work in two piles: the part buyers would pay more for because you did it, and the rest. Let AI take the rest. Spend your hours on the first pile.":"If nobody cares who did it, AI will set the price. Look for the slice of your work where a person in the room changes the result: advising, persuading, caring, taking the blame.";
+ premium();
 
  const n=KN().length;
  $("c3h").textContent=n===3?"You hold all three. You're the implementer.":n===2?"You hold two of three. One step from implementer.":n===1?"You hold one of three. There's a clear path in.":"You hold none of the three yet. Start with the work.";

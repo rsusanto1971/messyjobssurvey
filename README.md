@@ -5,7 +5,9 @@ Five questions on how cheap AI changes your job, based on the book *Messy Jobs*.
 ## Files
 
 - `index.html`: the whole page (HTML, CSS, JS in one file)
-- `netlify/functions/coach.mjs`: serverless function at `/api/coach` that calls the Claude API
+- `netlify/functions/coach.mjs`: `/api/coach`, streams the career coach's read
+- `netlify/functions/premium.mjs`: `/api/premium`, rates the job on the three human premium tests
+- `netlify/lib/survey.mjs`: question data and input checks shared by both functions
 - `netlify.toml`: Netlify build settings
 
 ## Deploy on Netlify
@@ -17,4 +19,4 @@ Without the key, the page still works and shows built-in advice instead of the l
 
 ## Cost
 
-Each coach answer is one Claude API call (Claude Opus 5.5, low effort). Set a monthly spend limit in the Anthropic Console.
+Each finished survey makes two Claude API calls (Claude Opus 5.5, low effort): the coach and the human premium rating. Set a monthly spend limit in the Anthropic Console.

@@ -17,7 +17,7 @@ export const Q = [
     o: [["No, it takes years", "Credentials, trust or context that AI can't hand over", 1],
         ["Maybe, with luck", "They'd get close but miss things for a while", 0.5],
         ["Yes, pretty easily", "With good AI tools most of my edge goes away", 0]] },
-  { key: "Human premium", q: "Would my buyer pay more knowing a human did it?",
+  { key: "Human premium", q: "Would the people who pay for my work pay more knowing a human did it?",
     o: [["Yes, clearly", "Being human is part of what they pay for", 1],
         ["Some would", "It matters for part of the work or some clients", 0.5],
         ["No, they want the result", "Nobody cares who or what made it", 0]] },

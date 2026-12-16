@@ -1,5 +1,8 @@
 # Netlify config. Add ANTHROPIC_API_KEY under Site configuration > Environment variables to turn on the live coach.
 [build]
+  # Netlify sets URL to the site's main address at build time. This writes it into
+  # the link-preview tags, which need a full address to show the preview image.
+  command = 'sed -i "s#__SITE_URL__#${URL}#g" index.html'
   publish = "."
   functions = "netlify/functions"
 

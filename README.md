@@ -8,7 +8,8 @@ Five questions on how cheap AI changes your job, based on the book *Messy Jobs*.
 - `netlify/functions/coach.mjs`: `/api/coach`, streams the career coach's read
 - `netlify/functions/premium.mjs`: `/api/premium`, rates the job on the three human premium tests
 - `netlify/lib/survey.mjs`: question data and input checks shared by both functions
-- `netlify.toml`: Netlify build settings
+- `netlify.toml`: Netlify build settings. The build step writes the site address into the link-preview tags.
+- `og-image.png`: the 1200 x 627 preview image LinkedIn and others show when the link is posted
 
 ## Deploy on Netlify
 

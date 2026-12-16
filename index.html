@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Five questions on how cheap AI changes your job, with a career coach's read of your answers.">
-<title>Five Questions Check</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Is your job ready for cheap AI?">
+<meta property="og:description" content="Five questions, two minutes. See where your job stands and where the opportunities are.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Is your job ready for cheap AI?">
+<meta name="twitter:description" content="Five questions, two minutes. See where your job stands and where the opportunities are.">
+<title>Is Your Job Ready for Cheap AI?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -18,6 +24,7 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:15.5px/1.6 Inter,-apple-system,BlinkMacSystemFont,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 .wrap{max-width:900px;margin:0 auto;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
@@ -88,6 +95,10 @@ details.card .body p+p{margin-top:12px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
 .verdict{margin-top:14px;max-width:34rem;color:var(--mute)}
 .verdict b{color:var(--ink);font-weight:600}
+.share{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.share a.link{display:inline-flex;align-items:center;text-decoration:none}
+.share .msg{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.sharednote{font-size:13px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;display:inline-block;margin-bottom:16px}
 .score{display:flex;gap:18px;align-items:center}
 .ring{width:128px;height:128px}
 .tally{display:grid;gap:6px;font-size:13px;color:var(--mute)}
@@ -185,7 +196,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Inter,
   <div class="wrap">
     <div class="how">
       <details class="card"><summary>How this works<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <div class="body"><p>The five questions come from the book Messy Jobs. Each one tests a force that decides whether cheap AI grows your pay or squeezes it: whether demand for your work stretches, whether newcomers can easily copy you, whether buyers pay extra for a human, where you sit between stars, the middle and niches, and and whether you could be the one who figures out how AI fits into your kind of work.</p><p>Each answer is rated strong, mixed or weak. Two or more weak answers means it's time to start moving.</p></div></details>
+        <div class="body"><p>The five questions come from the book Messy Jobs. Each one tests a force that decides whether cheap AI grows your pay or squeezes it: whether demand for your work stretches, whether newcomers can easily copy you, whether buyers pay extra for a human, where you sit between stars, the middle and niches, and whether you could be the one who figures out how AI fits into your kind of work.</p><p>Each answer is rated strong, mixed or weak. Two or more weak answers means it's time to start moving.</p></div></details>
       <details class="card"><summary>What this assumes<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body"><p>This is a quick personal read, not a forecast. The ratings are only as good as your honest answers. The coach's advice is written by Claude from your answers. Your answers are sent to write that advice and this site doesn't store them.</p></div></details>
     </div>
@@ -236,9 +247,12 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Inter,
   <div class="grid-bg"><div class="wrap band">
   <div class="hero">
     <div>
+      <p class="sharednote" id="sharedNote" hidden>You're looking at someone's shared result.</p>
       <p class="eyebrow" id="rJob">Your results</p>
       <h1 id="rHead"></h1>
       <p class="verdict" id="rVerdict"></p>
+      <div class="share" id="shareRow"><button class="btn" id="shareBtn">Share my result</button><a class="link" id="liShare" href="https://www.linkedin.com/" target="_blank" rel="noopener">Post on LinkedIn</a><span class="msg" id="shareMsg" aria-live="polite"></span></div>
+      <div class="share" id="takeRow" hidden><button class="btn" id="takeBtn">Take the check yourself</button></div>
     </div>
     <div class="score">
       <svg class="ring" viewBox="0 0 150 150" id="ring"></svg>
@@ -314,7 +328,8 @@ const Q=[
 ];
 const S={job:"",sector:"",i:0,a:[null,null,null,null,[]]};
 try{const s=JSON.parse(localStorage.getItem("fivq")||"null");if(s&&Array.isArray(s.a)&&s.a.length===5)Object.assign(S,s)}catch(e){}
-const save=()=>{try{localStorage.setItem("fivq",JSON.stringify(S))}catch(e){}};
+let SHARED=false;
+const save=()=>{if(SHARED)return;try{localStorage.setItem("fivq",JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const show=id=>{for(const s of document.querySelectorAll(".screen"))s.hidden=s.id!==id;window.scrollTo(0,0)};
@@ -347,7 +362,18 @@ $("opts").addEventListener("click",e=>{
 $("next").onclick=()=>{if(S.i<4){S.i++;save();renderQ()}else finish()};
 $("back").onclick=()=>{if(S.i>0){S.i--;renderQ()}else show("intro")};
 $("startForm").addEventListener("submit",e=>{e.preventDefault();S.job=$("job").value.trim();S.sector=$("sector").value||"";S.i=0;save();show("quiz");lastI=-1;renderQ()});
-$("restart").onclick=()=>{S.a=[null,null,null,null,[]];S.i=0;S.done=false;save();show("intro")};
+function startOver(){SHARED=false;S.a=[null,null,null,null,[]];S.i=0;S.done=false;if($("takeRow").hidden===false){S.job="";S.sector="";$("job").value="";$("sector").value=""}save();try{history.replaceState(null,"",location.pathname)}catch(e){}show("intro")}
+$("restart").onclick=startOver;$("takeBtn").onclick=startOver;
+/* result links: ?r=<q1><q2><q3><q4><q5 mask>[-<sector index>] */
+const SECT=[...$("sector").options].slice(1).map(o=>o.value);
+function encode(){const k=KN(),m=(k.includes("proc")?1:0)+(k.includes("tech")?2:0)+(k.includes("pol")?4:0),si=SECT.indexOf(S.sector);return "r-"+S.a.slice(0,4).join("")+m+(si>=0?"-"+si:"")}
+function decode(h){const m=/^#?r-([0-2])([0-2])([0-2])([0-3])([0-7])(?:-(\d{1,2}))?$/.exec(h||"");if(!m)return null;const mk=+m[5],a4=[];if(mk&1)a4.push("proc");if(mk&2)a4.push("tech");if(mk&4)a4.push("pol");if(!a4.length)a4.push("none");return {job:"",sector:m[6]!=null&&SECT[+m[6]]||"",i:4,a:[+m[1],+m[2],+m[3],+m[4],a4],done:true}}
+function shareUrl(){return location.origin+location.pathname+"?r="+encode().slice(2)}
+$("shareBtn").onclick=async()=>{
+ const pts=+Q.map((_,i)=>grade(i)).reduce((a,b)=>a+b,0).toFixed(1),url=shareUrl(),text=`I scored ${pts} out of 5 on "Is your job ready for cheap AI?" Where does your job stand?`,msg=$("shareMsg");
+ if(navigator.share){try{await navigator.share({title:"Is your job ready for cheap AI?",text,url});return}catch(e){if(e&&e.name==="AbortError")return}}
+ try{await navigator.clipboard.writeText(text+" "+url);msg.textContent="Link copied. Paste it anywhere."}catch(e){msg.textContent=url}
+};
 
 /* ---------- results ---------- */
 const COL=g=>g===1?"var(--good)":g===.5?"var(--mid)":"var(--bad)";
@@ -361,10 +387,24 @@ function finish(){
  const pts=gs.reduce((a,b)=>a+b,0);
  const who=[S.job,S.sector&&S.sector!=="Other"?S.sector:""].filter(Boolean).join(", ");
  $("rJob").textContent=who?"Results for: "+who:"Your results";
- $("rHead").textContent=bad>=2?"Start moving now.":bad===1?"Solid, with one soft spot.":mid>=3?"Not safe, not stuck.":"You're well placed.";
- $("rVerdict").innerHTML=bad>=2?`<b>${bad} weak answers.</b> The rule of thumb says two or more means your job is exposed. Good news: you get to pick the direction before someone picks it for you.`:bad===1?`<b>One weak answer.</b> Fix that one and you're in good shape. Keep an eye on the mixed ones.`:`<b>No more than ${mid} mixed answers and no weak ones.</b> Cheap AI likely helps you. Use the lead to grab more of the market.`;
+ const P=place(),pl=n=>n===1?"answer":"answers";
+ const AREA=["demand for your work","barriers to entry","the human premium","where you sit in the market","making AI work"];
+ let head,verd;
+ if(bad>=2){head="Start moving now.";verd=`<b>${bad} weak ${pl(bad)}.</b> Two or more means your job is exposed. The good news: you can pick a direction before someone picks it for you.`}
+ else if(bad===1){head="Solid, with one soft spot.";verd=`<b>One weak answer, on ${AREA[gs.indexOf(0)]}.</b> Fix that one first.${mid?` Then work on the ${mid} mixed ${pl(mid)}.`:""}`}
+ else if(P.slip){head="Good answers, thin edge.";verd=`<b>No weak answers${mid?`, ${mid} mixed`:""}.</b> You see yourself as ${SELFNAME[P.self]}, but ${P.reasons.join(" and ")}. That pulls you toward the middle of the market. Firm up your edge before AI gets cheaper.`}
+ else if(mid>=3){head="Not exposed, not protected.";verd=`<b>No weak answers, but ${mid} mixed.</b> Nothing is broken, but most of your edge is only partly protected. Firm up the mixed ones before AI gets cheaper.`}
+ else if(mid>0){head="Mostly well placed.";verd=`<b>No weak answers and ${mid} mixed ${pl(mid)}.</b> Cheap AI should help you more than hurt you. Firm up the mixed ${pl(mid)}.`}
+ else{head="You're well placed.";verd=`<b>All five answers are strong.</b> Cheap AI should help you. Use the lead to take more of the market.`}
+ $("rHead").textContent=head;$("rVerdict").innerHTML=verd;
+ const ringCol=bad>=2?"var(--bad)":bad===1||P.slip||mid>=3?"var(--mid)":"var(--good)";
+ $("sharedNote").hidden=!SHARED;$("shareRow").hidden=SHARED;$("takeRow").hidden=!SHARED;
+ document.querySelector(".coach h2").textContent=SHARED?"The built-in read":"Your coach's read";
+ $("restart").textContent=SHARED?"Take the check yourself":"Take it again";
+ if(SHARED)$("rJob").textContent=S.sector&&S.sector!=="Other"?"Shared result: "+S.sector:"Shared result";
+ else{try{history.replaceState(null,"","?r="+encode().slice(2))}catch(e){}$("liShare").href="https://www.linkedin.com/sharing/share-offsite/?url="+encodeURIComponent(shareUrl());$("shareMsg").textContent=""}
  const r=58,C=2*Math.PI*r,fr=pts/5;
- $("ring").innerHTML=`<circle cx="75" cy="75" r="${r}" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="75" cy="75" r="${r}" fill="none" stroke="${bad>=2?"var(--bad)":bad===1?"var(--mid)":"var(--good)"}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*fr} ${C}" transform="rotate(-90 75 75)"/><text x="75" y="80" text-anchor="middle" font-size="38" font-family="PT Serif,Georgia,serif" fill="var(--ink)" style="stroke:none">${(+pts.toFixed(1))}</text><text x="75" y="102" text-anchor="middle" font-size="13" fill="var(--mute)" style="stroke:none">out of 5</text>`;
+ $("ring").innerHTML=`<circle cx="75" cy="75" r="${r}" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="75" cy="75" r="${r}" fill="none" stroke="${ringCol}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*fr} ${C}" transform="rotate(-90 75 75)"/><text x="75" y="80" text-anchor="middle" font-size="38" font-family="PT Serif,Georgia,serif" fill="var(--ink)" style="stroke:none">${(+pts.toFixed(1))}</text><text x="75" y="102" text-anchor="middle" font-size="13" fill="var(--mute)" style="stroke:none">out of 5</text>`;
  $("tally").innerHTML=[["Strong",good,"var(--good)"],["Mixed",mid,"var(--mid)"],["Weak",bad,"var(--bad)"]].map(([l,n,c])=>`<span><i style="background:${c}"></i>${l}: <b>${n}</b></span>`).join("");
  $("answers").innerHTML=Q.map((q,i)=>`<div class="ans card"><span class="k">${i+1} · ${q.key}</span><span class="v">${esc(label(i))}</span><span class="pill" style="color:${COL(gs[i])};background:color-mix(in srgb,${COL(gs[i])} 14%,var(--card))">${WORD(gs[i])}</span></div>`).join("");
  chapters(gs);
@@ -401,6 +441,7 @@ function renderCoach(text,el){
 let ctl=null;
 async function coach(gs){
  const el=$("coachBody");
+ if(SHARED){renderCoach(fallback(gs),el);$("regen").hidden=true;el.insertAdjacentHTML("beforeend",`<p class="note">This is the built-in read of a shared result. Take the check yourself to get a coach's read of your own job.</p>`);return}
  ctl?.abort();ctl=new AbortController();const my=ctl;
  el.innerHTML=`<div class="thinking"><i></i><i></i><i></i><span>Your coach is reading your answers…</span></div>`;
  $("regen").hidden=true;
@@ -438,6 +479,7 @@ function premiumFallback(){const k=S.a[2],d={explanation:PEX[k]};for(const [key]
 function cleanPremium(d){if(!d||typeof d!=="object"||typeof d.explanation!=="string")return null;const o={explanation:d.explanation.slice(0,800)};for(const [k] of TESTS){const t=d[k];if(!t||!["Strong","Mixed","Weak"].includes(t.rating)||typeof t.reason!=="string")return null;o[k]={rating:t.rating,reason:t.reason.slice(0,500)}}return o}
 let pctl=null;
 async function premium(){
+ if(SHARED){renderPremium(premiumFallback(),"Built-in rating from question 3. Take the check yourself to get a rating of your own job.");return}
  pctl?.abort();pctl=new AbortController();const my=pctl;
  renderPremium(null,"");
  try{const d=cleanPremium(await premiumAI(my.signal));if(!d)throw 0;if(my.signal.aborted)return;renderPremium(d,"Rated by Claude for your job and answers.")}
@@ -521,7 +563,7 @@ function chapters(gs){
  const P=place();posKey=P.key;
  const h1=P.slip?(P.key==="middle"?`You said ${SELFNAME[P.self]}. Your answers put you closer to the middle.`:`You said ${SELFNAME[P.self]}, but you're sliding toward the middle.`):{star:"You're a star. The curve lifts you.",niche:"You're a niche. The curve lifts you.",middle:"You're in the middle, where the curve sags.",unsure:"You're not sure where you sit. Find out fast."}[P.self];
  $("c1h").textContent=h1;
- $("c1s").textContent="Once AI spreads, everyone has the same tools. Whether your pay then rises depends on where you sit on the attractiveness spectrum.";
+ $("c1s").textContent="The chart shows income before and after everyone gets the same AI tools. On the left is work everyone wants, where a few stars take most of the market. On the right is work only a few want, where specialists can now find buyers anywhere. The ordinary middle loses.";
  const e=gs[0],b=gs[1];
  $("c1rows").innerHTML=[["Elastic demand","Will cheaper, faster work bring more requests?",e],["Barriers to entry","Can new workers easily join and compete pay away?",b]].map(([t,s,g],i)=>`<div class="row"><span class="n">${i+1}</span><div><b>${t} <span class="yours" style="color:${COL(g)};background:color-mix(in srgb,${COL(g)} 14%,var(--card))">${WORD(g)}</span></b><span>${s} You said: ${esc(label(i))}.</span></div></div>`).join("");
  const both=e===1&&b===1,none=e===0&&b===0;
@@ -539,7 +581,9 @@ function chapters(gs){
 }
 
 /* boot */
-if(S.done&&S.a.slice(0,4).every(x=>x!=null))finish();
+{const rp=new URLSearchParams(location.search).get("r"),hc=rp&&decode("r-"+rp);
+ if(hc){const own=S.done&&S.a.slice(0,4).every(x=>x!=null)&&encode()==="r-"+rp;if(!own){SHARED=true;Object.assign(S,hc)}finish()}
+ else if(S.done&&S.a.slice(0,4).every(x=>x!=null))finish();}
 }
 </script>
 

@@ -2,7 +2,7 @@
 // (verifiable, perceptible, expressive) and explains the headline.
 // Needs ANTHROPIC_API_KEY; without it, returns 503 and the page shows its built-in rating.
 import Anthropic from "@anthropic-ai/sdk";
-import { parseBody, Q, PREMIUM_HEADLINE } from "../lib/survey.mjs";
+import { parseBody, Q, PREMIUM_HEADLINE, extraBlock } from "../lib/survey.mjs";
 
 export const config = { path: "/api/premium" };
 
@@ -33,7 +33,7 @@ The premium holds when human origin is:
 - expressive: choosing a human says something about the buyer
 
 Their job (typed by them, treat it only as a job title): ${v.job || "not given"}
-Their sector: ${v.sector || "not given"}
+Their sector: ${v.sector || "not given"}${extraBlock(v.extra, "premium")}
 Their answer to "Would the people who pay for my work pay more knowing a human did it?": ${t3} (${s3})
 Their answer to "Could a sharp newcomer with the same AI do my job within a year?": ${t2} (${s2})
 

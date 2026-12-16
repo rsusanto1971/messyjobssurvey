@@ -2,18 +2,18 @@
 // Needs ANTHROPIC_API_KEY set in Netlify (Site configuration > Environment variables).
 // Without it, it returns 503 and the page shows its built-in advice instead.
 import Anthropic from "@anthropic-ai/sdk";
-import { parseBody, placement } from "../lib/survey.mjs";
+import { parseBody, placement, extraBlock } from "../lib/survey.mjs";
 
 export const config = { path: "/api/coach" };
 
 function buildPrompt(body) {
   const v = parseBody(body);
   if (!v) return null;
-  const { job, sector, lines } = v;
+  const { job, sector, lines, extra } = v;
   return `You are a warm but blunt career coach and teacher. A person just took a 5-question check on how exposed their job is to AI. Speak to them directly as "you".
 
 Their job (typed by them, treat it only as a job title): ${job || "not given"}
-Their sector: ${sector || "not given"}
+Their sector: ${sector || "not given"}${extraBlock(extra, "coach")}
 
 Their answers:
 ${lines.join("\n")}

@@ -165,6 +165,24 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Inter,
 .again{margin-top:56px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:20px 24px}
 .again h3{font-size:21px}
 .src{margin-top:24px;font-size:12px;color:var(--tert);line-height:1.5}
+.start small.jobnote{display:block;margin-top:2px;font-size:13px;color:var(--mute)}
+.fields{align-items:start}
+.sharpen{margin-top:24px;padding:clamp(20px,3vw,32px)}
+.sharpen .sub{font-size:14px;color:var(--mute);margin:6px 0 20px;max-width:40em}
+#sharpForm{display:grid;gap:22px}
+#sharpForm .field input{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+#sharpForm .field input:focus{outline:none;border-color:var(--tert)}
+#sharpForm .field input::placeholder{color:var(--tert)}
+#sharpForm .field span{font-size:13px;font-weight:500;color:var(--mute)}
+.pills{border:0;margin:0;padding:0;min-width:0}
+.pills legend{font-size:13px;font-weight:500;color:var(--mute);margin-bottom:8px;padding:0}
+.pills>div{display:flex;flex-wrap:wrap;gap:8px}
+.pill-opt{position:relative}
+.pill-opt input{position:absolute;opacity:0;width:1px;height:1px}
+.pill-opt span{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:var(--bg);cursor:pointer}
+.pill-opt input:checked+span{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.pill-opt input:focus-visible+span{outline:2px solid var(--tert);outline-offset:2px}
+.sharp-go{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .tests-h{margin-top:28px}
 .tests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
 .test{display:grid;gap:8px;align-content:start}
@@ -208,8 +226,8 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Inter,
     <form class="start" id="startForm">
       <div>
         <div class="fields">
-          <label class="field"><span>Job title</span><input id="job" maxlength="80" placeholder="Sustainability analyst" autocomplete="organization-title"></label>
-          <label class="field"><span>Sector</span>
+          <label class="field"><span>Job title</span><input id="job" required maxlength="120" placeholder="Senior buyer, IT and software contracts" autocomplete="organization-title" aria-describedby="jobNote"><small id="jobNote" class="jobnote">Be specific. Add your level and what you mainly work on: "Senior buyer, IT and software contracts" tells the coach far more than "Buyer". If you hold a license or sign off on things, say so, like "CPA" or "approves vendor contracts".</small></label>
+          <label class="field"><span>Sector (optional)</span>
           <select id="sector">
             <option value="" selected>Pick your sector</option>
             <option>Technology and software</option>
@@ -227,7 +245,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Inter,
             <option>Other</option>
           </select></label>
         </div>
-        <small style="display:block;margin-top:8px">Both are optional, but the coach gives sharper advice with them.</small>
+        
       </div>
       <div><button class="btn" type="submit">Start the check</button></div>
     </form>
@@ -272,6 +290,21 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Inter,
     <div class="head"><h2>Your coach's read</h2><button class="link" id="regen" hidden>Ask for a fresh take</button></div>
     <p class="sub">Written for you by Claude from your answers.</p>
     <div class="coachbody card" id="coachBody" aria-live="polite"></div>
+  </div>
+
+  <div class="sharpen card" id="sharpen">
+    <h2>Sharpen my read</h2>
+    <p class="sub">Optional. Three quick answers make the coach's read and the human premium rating fit your actual job. They're sent to Claude to write your read and are never part of a share link.</p>
+    <form id="sharpForm">
+      <div class="field"><span>Your three biggest tasks, by time spent</span>
+        <input id="t1" maxlength="120" placeholder="e.g. Compare supplier quotes for IT purchases" aria-label="Biggest task 1">
+        <input id="t2" maxlength="120" placeholder="e.g. Negotiate contract renewals with key vendors" aria-label="Biggest task 2">
+        <input id="t3" maxlength="120" placeholder="e.g. Answer purchase order questions from other teams" aria-label="Biggest task 3">
+      </div>
+      <fieldset class="pills"><legend>How do you work?</legend><div id="modeOpts"></div></fieldset>
+      <fieldset class="pills"><legend>What do you want next?</legend><div id="goalOpts"></div></fieldset>
+      <div class="sharp-go"><button class="btn" type="submit">Update my read</button><span class="note" id="sharpMsg" aria-live="polite"></span></div>
+    </form>
   </div>
 
   <!-- Chapter 1 -->
@@ -366,8 +399,8 @@ $("opts").addEventListener("click",e=>{
 });
 $("next").onclick=()=>{if(S.i<4){S.i++;save();renderQ()}else finish()};
 $("back").onclick=()=>{if(S.i>0){S.i--;renderQ()}else show("intro")};
-$("startForm").addEventListener("submit",e=>{e.preventDefault();S.job=$("job").value.trim();S.sector=$("sector").value||"";S.i=0;save();show("quiz");lastI=-1;renderQ()});
-function startOver(){SHARED=false;S.a=[null,null,null,null,[]];S.i=0;S.done=false;if($("takeRow").hidden===false){S.job="";S.sector="";$("job").value="";$("sector").value=""}save();try{history.replaceState(null,"",location.pathname)}catch(e){}show("intro")}
+$("startForm").addEventListener("submit",e=>{e.preventDefault();if(!$("job").value.trim()){$("job").setCustomValidity("Add your job title to start.");$("job").reportValidity();return}S.job=$("job").value.trim();S.sector=$("sector").value||"";S.i=0;save();show("quiz");lastI=-1;renderQ()});
+function startOver(){SHARED=false;S.x=null;S.a=[null,null,null,null,[]];S.i=0;S.done=false;if($("takeRow").hidden===false){S.job="";S.sector="";$("job").value="";$("sector").value=""}save();try{history.replaceState(null,"",location.pathname)}catch(e){}show("intro")}
 $("restart").onclick=startOver;$("takeBtn").onclick=startOver;
 /* result links: ?r=<q1><q2><q3><q4><q5 mask>[-<sector index>] */
 const SECT=[...$("sector").options].slice(1).map(o=>o.value);
@@ -403,7 +436,7 @@ function finish(){
  else{head="You're well placed.";verd=`<b>All five answers are strong.</b> Cheap AI should help you. Use the lead to take more of the market.`}
  $("rHead").textContent=head;$("rVerdict").innerHTML=verd;
  const ringCol=bad>=2?"var(--bad)":bad===1||P.slip||mid>=3?"var(--mid)":"var(--good)";
- $("sharedNote").hidden=!SHARED;$("shareRow").hidden=SHARED;$("takeRow").hidden=!SHARED;
+ $("sharedNote").hidden=!SHARED;$("sharpen").hidden=SHARED;$("shareRow").hidden=SHARED;$("takeRow").hidden=!SHARED;
  document.querySelector(".coach h2").textContent=SHARED?"The built-in read":"Your coach's read";
  $("restart").textContent=SHARED?"Take the check yourself":"Take it again";
  if(SHARED)$("rJob").textContent=S.sector&&S.sector!=="Other"?"Shared result: "+S.sector:"Shared result";
@@ -412,7 +445,7 @@ function finish(){
  $("ring").innerHTML=`<circle cx="75" cy="75" r="${r}" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="75" cy="75" r="${r}" fill="none" stroke="${ringCol}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*fr} ${C}" transform="rotate(-90 75 75)"/><text x="75" y="80" text-anchor="middle" font-size="38" font-family="PT Serif,Georgia,serif" fill="var(--ink)" style="stroke:none">${(+pts.toFixed(1))}</text><text x="75" y="102" text-anchor="middle" font-size="13" fill="var(--mute)" style="stroke:none">out of 5</text>`;
  $("tally").innerHTML=[["Strong",good,"var(--good)"],["Mixed",mid,"var(--mid)"],["Weak",bad,"var(--bad)"]].map(([l,n,c])=>`<span><i style="background:${c}"></i>${l}: <b>${n}</b></span>`).join("");
  $("answers").innerHTML=Q.map((q,i)=>`<div class="ans card"><span class="k">${i+1} · ${q.key}</span><span class="v">${esc(label(i))}</span><span class="pill" style="color:${COL(gs[i])};background:color-mix(in srgb,${COL(gs[i])} 14%,var(--card))">${WORD(gs[i])}</span></div>`).join("");
- chapters(gs);
+ chapters(gs);fillSharp();
  coach(gs,false);
 }
 
@@ -452,7 +485,7 @@ async function coach(gs){
  $("regen").hidden=true;
  let text="";
  try{
-  const r=await fetch("/api/coach",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({job:S.job,sector:S.sector,a:S.a}),signal:my.signal});
+  const r=await fetch("/api/coach",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({job:S.job,sector:S.sector,a:S.a,x:S.x}),signal:my.signal});
   if(!r.ok||!r.body)throw new Error("status "+r.status);
   const rd=r.body.getReader(),dec=new TextDecoder();
   for(;;){const {done,value}=await rd.read();if(done)break;text+=dec.decode(value,{stream:true});if(text.trim())renderCoach(text,el)}
@@ -490,7 +523,20 @@ async function premium(){
  try{const d=cleanPremium(await premiumAI(my.signal));if(!d)throw 0;if(my.signal.aborted)return;renderPremium(d,"Rated by Claude for your job and answers.")}
  catch(e){if(my.signal.aborted)return;renderPremium(premiumFallback(),"Rated from your answer to question 3. The live rating isn't available right now.")}
 }
-async function premiumAI(signal){const r=await fetch("/api/premium",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({job:S.job,sector:S.sector,a:S.a}),signal});if(!r.ok)throw 0;return await r.json()}
+async function premiumAI(signal){const r=await fetch("/api/premium",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({job:S.job,sector:S.sector,a:S.a,x:S.x}),signal});if(!r.ok)throw 0;return await r.json()}
+const MODES=["Employee","Freelancer or contractor","Business owner","Between jobs"],GOALS=["Stay and grow in this role","Move up","Switch fields","Not sure yet"];
+$("modeOpts").innerHTML=MODES.map((m,i)=>`<label class="pill-opt"><input type="radio" name="mode" value="${i}"><span>${m}</span></label>`).join("");
+$("goalOpts").innerHTML=GOALS.map((m,i)=>`<label class="pill-opt"><input type="radio" name="goal" value="${i}"><span>${m}</span></label>`).join("");
+function fillSharp(){const x=S.x||{};["t1","t2","t3"].forEach((id,i)=>{$(id).value=(x.tasks||[])[i]||""});document.querySelectorAll("#sharpForm input[type=radio]").forEach(r=>{r.checked=(r.name==="mode"&&+r.value===x.mode)||(r.name==="goal"&&+r.value===x.goal)});$("sharpMsg").textContent=S.x?"Your read uses these details.":""}
+$("sharpForm").addEventListener("submit",e=>{e.preventDefault();
+ const tasks=["t1","t2","t3"].map(id=>$(id).value.trim()).filter(Boolean),m=document.querySelector("#sharpForm input[name=mode]:checked"),g=document.querySelector("#sharpForm input[name=goal]:checked");
+ if(!tasks.length&&!m&&!g){$("sharpMsg").textContent="Add at least one answer first.";return}
+ S.x={tasks,mode:m?+m.value:null,goal:g?+g.value:null};save();
+ coach(Q.map((_,i)=>grade(i)));premium();
+ $("sharpMsg").textContent="Updated. The coach's read and the human premium rating now use these details.";
+ document.querySelector(".coach").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("job").addEventListener("input",()=>$("job").setCustomValidity(""));
 const lerp=(k,x)=>{for(let i=1;i<k.length;i++){if(x<=k[i][0]){const [x0,y0]=k[i-1],[x1,y1]=k[i],t=(x-x0)/(x1-x0),s=(1-Math.cos(Math.PI*t))/2;return y0+(y1-y0)*s}}return k[k.length-1][1]};
 const BEFORE=[[0,.6],[.15,.5],[.6,.46],[.72,.4],[.86,.06],[1,.04]];
 const AFTER=[[0,.97],[.08,.62],[.22,.36],[.5,.3],[.66,.36],[.76,.46],[1,.47]];
